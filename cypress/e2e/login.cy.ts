@@ -1,23 +1,46 @@
-describe('Login screen', () => {
-  beforeEach(() => {
-    cy.visit('/login');
+describe('F00 Account', () => {
+  it('shows the login form', () => {
+    cy.visitApp('/login');
+    cy.contains('Strandmaatje');
+    cy.get('[data-testid="email-input"]').should('be.visible');
+    cy.get('[data-testid="password-input"]').should('be.visible');
+    cy.get('[data-testid="login-button"]').should('be.visible');
   });
 
-  it('renders the login form', () => {
-    cy.get('[data-testid="email-input"]').should('exist');
-    cy.get('[data-testid="password-input"]').should('exist');
-    cy.get('[data-testid="login-button"]').should('exist');
-  });
-
-  it('logs in with valid credentials and navigates to home', () => {
-    // Replace with your Supabase test credentials before running this test
-    const testEmail = 'test@example.com';
-    const testPassword = 'password123';
-
-    cy.get('[data-testid="email-input"]').type(testEmail);
-    cy.get('[data-testid="password-input"]').type(testPassword);
+  it('shows a message when the fields are empty', () => {
+    cy.visitApp('/login');
     cy.get('[data-testid="login-button"]').click();
+    cy.contains('Vul je e-mailadres en wachtwoord in.');
+  });
 
-    cy.url().should('include', '/');
+  it('shows a message for a wrong password', () => {
+    cy.visitApp('/login');
+    cy.get('[data-testid="email-input"]').type('marina@gmail.com');
+    cy.get('[data-testid="password-input"]').type('fout-wachtwoord');
+    cy.get('[data-testid="login-button"]').click();
+    cy.contains('Inloggen mislukt. Controleer je e-mailadres en wachtwoord.');
+  });
+
+  it('logs in with a valid account and shows the start screen', () => {
+    cy.login('marina@gmail.com');
+    cy.contains('Jouw kustgemeente');
+  });
+
+  it('sends a visitor who is not logged in to the login screen', () => {
+    cy.visit('/');
+    cy.location('pathname').should('eq', '/login');
+  });
+
+  it('logs out with "Afmelden"', () => {
+    cy.login('marina@gmail.com');
+    cy.contains('Afmelden').click();
+    cy.location('pathname').should('eq', '/login');
+  });
+
+  it('opens the signup screen from the login screen', () => {
+    cy.visitApp('/login');
+    cy.contains('Account maken').click();
+    cy.location('pathname').should('eq', '/signup');
+    cy.contains('Je start als bezoeker.');
   });
 });

@@ -1,13 +1,11 @@
 import { Redirect, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { BottomNav } from '../../src/components/BottomNav';
-import { LoadingScreen } from '../../src/components/LoadingScreen';
 import { useAuthStore } from '../../src/state/useAuthStore';
 
 export default function AppLayout() {
-  const { isAuthenticated, isInitializing } = useAuthStore();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  if (isInitializing) return <LoadingScreen />;
   if (!isAuthenticated) return <Redirect href="/login" />;
 
   return (

@@ -3,6 +3,14 @@ describe('F01 Town and reports', () => {
     cy.login('marina@gmail.com');
   });
 
+  // Puts Marina back in Koksijde, even when a test failed halfway
+  after(() => {
+    cy.login('marina@gmail.com');
+    cy.get('[data-testid="town-change-button"]').click();
+    cy.get('[data-testid="town-option-koksijde"]').click();
+    cy.contains('Actieve meldingen in Koksijde');
+  });
+
   it('shows the town of the user', () => {
     cy.contains('Jouw kustgemeente');
     cy.contains('Actieve meldingen in Koksijde');
@@ -12,5 +20,32 @@ describe('F01 Town and reports', () => {
     cy.contains('Meisje, 6 jaar');
     cy.contains('Sint-Idesbald, redderspost 4 · laatst gezien');
     cy.contains('Vermist');
+  });
+
+  it('opens a list with the ten towns from west to east, with the current one marked', () => {
+    cy.get('[data-testid="town-change-button"]').click();
+    cy.contains('Kies je kustgemeente');
+    cy.get('[data-testid^="town-option-"]').should('have.length', 10);
+    cy.get('[data-testid^="town-option-"]').first().should('contain', 'De Panne');
+    cy.get('[data-testid^="town-option-"]').last().should('contain', 'Knokke-Heist');
+    cy.get('[data-testid="town-option-koksijde"]').should('have.attr', 'aria-checked', 'true');
+  });
+
+  it('closes the list without changes when tapping outside it', () => {
+    cy.get('[data-testid="town-change-button"]').click();
+    cy.get('[data-testid="town-sheet-backdrop"]').click();
+    cy.contains('Kies je kustgemeente').should('not.exist');
+    cy.contains('Actieve meldingen in Koksijde');
+  });
+
+  it('changes the town, shows only its reports and remembers it after a reload', () => {
+    cy.get('[data-testid="town-change-button"]').click();
+    cy.get('[data-testid="town-option-oostende"]').click();
+    cy.contains('Actieve meldingen in Oostende');
+    cy.contains('Geen vermiste kinderen in Oostende');
+    cy.contains('Meisje, 6 jaar').should('not.exist');
+
+    cy.reload();
+    cy.contains('Actieve meldingen in Oostende');
   });
 });

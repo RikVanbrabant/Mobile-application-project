@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Linking, Pressable, StyleSheet } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Card } from '../../src/components/primitives/Card';
@@ -8,6 +8,7 @@ import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
 import { ReportListItem } from '../../src/components/ReportListItem';
 import { StyledButton } from '../../src/components/StyledButton';
+import { TownSheet } from '../../src/components/TownSheet';
 import { useAuthStore } from '../../src/state/useAuthStore';
 import { useReportStore } from '../../src/state/useReportStore';
 import { colors } from '../../src/theme';
@@ -16,6 +17,9 @@ import { formatReportSubtitle, formatReportTitle } from '../../src/utils/format'
 
 export default function HomeScreen() {
   const town = useAuthStore((state) => state.user?.town ?? DEFAULT_TOWN);
+  const townError = useAuthStore((state) => state.townError);
+  const changeTown = useAuthStore((state) => state.changeTown);
+  const [isTownSheetOpen, setIsTownSheetOpen] = useState(false);
   const reports = useReportStore((state) => state.reports);
   const isLoading = useReportStore((state) => state.isLoading);
   const error = useReportStore((state) => state.error);
@@ -38,14 +42,21 @@ export default function HomeScreen() {
           </Stack>
 
           <Card>
-            <Row justify="space-between">
-              <Stack>
-                <Text size="sm" color={colors.muted}>Jouw kustgemeente</Text>
-                <Text size="lg" weight="bold">{town}</Text>
-              </Stack>
-              {/* changing the town comes in step D */}
-              <StyledButton label="Wijzigen" variant="soft" onPress={() => {}} />
-            </Row>
+            <Stack gap="sm">
+              <Row justify="space-between">
+                <Stack>
+                  <Text size="sm" color={colors.muted}>Jouw kustgemeente</Text>
+                  <Text size="lg" weight="bold">{town}</Text>
+                </Stack>
+                <StyledButton
+                  label="Wijzigen"
+                  variant="soft"
+                  onPress={() => setIsTownSheetOpen(true)}
+                  testID="town-change-button"
+                />
+              </Row>
+              {townError !== undefined && <Text size="sm" color={colors.alert}>{townError}</Text>}
+            </Stack>
           </Card>
 
           <Stack gap="sm">
@@ -87,6 +98,16 @@ export default function HomeScreen() {
           </Pressable>
         </Stack>
       </Stack>
+
+      <TownSheet
+        visible={isTownSheetOpen}
+        selected={town}
+        onSelect={(newTown) => {
+          setIsTownSheetOpen(false);
+          void changeTown(newTown);
+        }}
+        onClose={() => setIsTownSheetOpen(false)}
+      />
     </Screen>
   );
 }

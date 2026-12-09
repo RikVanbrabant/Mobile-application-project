@@ -5,6 +5,8 @@ import {
   logout as logoutService,
   signup as signupService,
 } from '../services/authService';
+import { updateTown } from '../services/profileService';
+import type { Town } from '../types/Town';
 import type { User } from '../types/User';
 
 interface AuthState {
@@ -12,17 +14,20 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   isInitializing: boolean;
+  townError: string | undefined;
   initialize: () => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  changeTown: (town: Town) => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
+export const useAuthStore = create<AuthState>((set, get) => ({
   user: undefined,
   isAuthenticated: false,
   isLoading: false,
   isInitializing: true,
+  townError: undefined,
 
   initialize: async () => {
     try {
@@ -59,6 +64,21 @@ export const useAuthStore = create<AuthState>((set) => ({
       await logoutService();
     } finally {
       set({ user: undefined, isAuthenticated: false });
+    }
+  },
+
+  changeTown: async (town) => {
+    const { user } = get();
+    // Nothing to save when the user picks the town they already have
+    if (user === undefined || user.town === town) return;
+
+    set({ townError: undefined });
+    try {
+      await updateTown(user.id, town);
+      set({ user: { ...user, town } });
+    } catch (error: unknown) {
+      console.error('Gemeente wijzigen mislukt:', error);
+      set({ townError: 'Gemeente wijzigen mislukt. Probeer opnieuw.' });
     }
   },
 }));

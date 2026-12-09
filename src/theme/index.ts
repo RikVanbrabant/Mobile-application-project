@@ -9,9 +9,10 @@ export const colors = {
   sea: '#1F5F8B',
   seaSoft: '#E4EEF5',
   photo: '#DCCDB0',
-  line: '#E6DFD2',
-    photoSoft: '#EFE3CB',
+  photoSoft: '#EFE3CB',
   photoBorder: '#CDBB98',
+  line: '#E6DFD2',
+  overlay: 'rgba(21, 37, 58, 0.4)',
 } as const;
 
 export const fonts = {

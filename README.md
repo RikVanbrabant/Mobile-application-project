@@ -22,8 +22,6 @@ Een nieuw account via **Account maken** is altijd een bezoeker. Alleen een behee
 
 ---
 
-
-
 ## Idee van de app
 
 ### Het probleem
@@ -40,6 +38,36 @@ Strandmaatje maakt van iedereen op hetzelfde strand een extra paar ogen. Locatie
 | **Strandgangers** in dezelfde gemeente | Snel herkennen of het kind voor hen staat, en dat met één tik laten weten |
 | **Redders** (rol `redder`) | Alle meldingen in hun gemeente zien en mee zoeken |
 | **Beheerders** (rol `admin`) | Rollen toekennen en misbruik opvolgen |
+
+### Persona's
+
+#### Sofie (36), moeder van Noor (5)
+
+- **Situatie:** Sofie is een dagje in Oostende met haar twee kinderen. Ze helpt de jongste met zijn emmertje, draait zich om, en Noor is weg.
+- **Doel:** Zo snel mogelijk zoveel mogelijk mensen laten weten dat ze Noor zoekt, en horen of iemand haar gezien heeft.
+- **Frustraties:** Ze panikeert en heeft maar één hand vrij, want met de andere houdt ze haar zoontje vast. Voor een lang formulier heeft ze geen tijd, en de redderspost is honderden meters verder.
+- **Hoe Strandmaatje helpt:** Een grote knop "Kind vermist melden" onderaan, waar haar duim vanzelf komt. Een kort formulier in twee stappen (wie en waar). De reacties van anderen verschijnen meteen op haar scherm.
+
+#### Karim (42), vader op vakantie
+
+- **Situatie:** Karim huurt een week een appartement in Middelkerke. Hij kent de buurt niet, en Nederlands is zijn tweede taal.
+- **Doel:** Duidelijk kunnen doorgeven waar zijn kind het laatst was, ook al kent hij de straatnamen niet.
+- **Frustraties:** Lange of moeilijke teksten, en formulieren waarbij hij niet weet wat hij moet invullen.
+- **Hoe Strandmaatje helpt:** Korte, eenvoudige woorden en voorbeeldtekst in elk veld (bv. "redderspost 4, strandbar Zeezicht"). De kustgemeente kiest hij uit een lijst in plaats van ze te typen.
+
+#### Mia (19), studente op het strand
+
+- **Situatie:** Mia ligt met vrienden op het strand van Knokke-Heist. Ze installeerde de app nadat ze een affiche zag aan de redderspost.
+- **Doel:** In een paar seconden zien of het kind dat alleen aan de waterlijn staat, het kind is dat gezocht wordt.
+- **Frustraties:** Ze wil niet door lange teksten scrollen, en ze twijfelt of ze een vreemd kind wel mag aanspreken.
+- **Hoe Strandmaatje helpt:** Foto, leeftijd en kleding staan bovenaan de melding. Met één knop, "Ik heb dit kind gezien", laat ze de ouder weten waar en wanneer ze het kind zag.
+
+#### Jef (24), redder in Koksijde
+
+- **Situatie:** Jef werkt op redderspost 4 in Sint-Idesbald. Op drukke dagen brengen strandgangers verloren gelopen kinderen naar zijn post.
+- **Doel:** De ouders zo snel mogelijk laten weten dat hun kind veilig bij hem is.
+- **Frustraties:** Een omroep bereikt alleen wie in de buurt is. Soms zoeken ouders nog een halfuur verder terwijl hun kind al op de post zit.
+- **Hoe Strandmaatje helpt:** Als redder ziet Jef bij een melding een extra knop "Kind is bij onze redderspost". De ouder ziet dat als een opvallende groene kaart, apart van de gewone reacties.
 
 ### Wat ik ga bouwen: roadmap
 

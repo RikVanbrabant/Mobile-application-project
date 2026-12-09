@@ -1,5 +1,6 @@
+import { useCallback } from 'react';
 import { Linking, Pressable, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { Card } from '../../src/components/primitives/Card';
 import { Row } from '../../src/components/primitives/Row';
 import { Screen } from '../../src/components/primitives/Screen';
@@ -8,11 +9,24 @@ import { Text } from '../../src/components/primitives/Text';
 import { ReportListItem } from '../../src/components/ReportListItem';
 import { StyledButton } from '../../src/components/StyledButton';
 import { useAuthStore } from '../../src/state/useAuthStore';
+import { useReportStore } from '../../src/state/useReportStore';
 import { colors } from '../../src/theme';
 import { DEFAULT_TOWN } from '../../src/types/Town';
+import { formatReportSubtitle, formatReportTitle } from '../../src/utils/format';
 
 export default function HomeScreen() {
   const town = useAuthStore((state) => state.user?.town ?? DEFAULT_TOWN);
+  const reports = useReportStore((state) => state.reports);
+  const isLoading = useReportStore((state) => state.isLoading);
+  const error = useReportStore((state) => state.error);
+  const loadActiveReports = useReportStore((state) => state.loadActiveReports);
+
+  // Reload every time the start screen comes into view (e.g. after closing a report)
+  useFocusEffect(
+    useCallback(() => {
+      void loadActiveReports(town);
+    }, [loadActiveReports, town]),
+  );
 
   return (
     <Screen padding="lg">
@@ -36,11 +50,18 @@ export default function HomeScreen() {
 
           <Stack gap="sm">
             <Text size="lg" weight="bold">Actieve meldingen in {town}</Text>
-            <ReportListItem
-              title="Meisje, 6 jaar"
-              subtitle="Sint-Idesbald · laatst gezien 14:32"
-              onPress={() => router.navigate('/melding')}
-            />
+            {error !== undefined && <Text color={colors.alert}>{error}</Text>}
+            {error === undefined && !isLoading && reports.length === 0 && (
+              <Text color={colors.muted}>Geen vermiste kinderen in {town}</Text>
+            )}
+            {reports.map((report) => (
+              <ReportListItem
+                key={report.id}
+                title={formatReportTitle(report)}
+                subtitle={formatReportSubtitle(report)}
+                onPress={() => router.navigate('/melding')}
+              />
+            ))}
             <Text size="sm" color={colors.muted}>
               Je krijgt een melding zodra er in jouw gemeente een nieuwe bijkomt.
             </Text>

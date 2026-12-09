@@ -70,7 +70,7 @@ export default function HomeScreen() {
                 key={report.id}
                 title={formatReportTitle(report)}
                 subtitle={formatReportSubtitle(report)}
-                onPress={() => router.navigate('/melding')}
+                onPress={() => router.navigate({ pathname: '/melding/[id]', params: { id: report.id } })}
               />
             ))}
             <Text size="sm" color={colors.muted}>

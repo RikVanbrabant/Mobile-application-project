@@ -23,3 +23,10 @@ export function formatReportTitle(report: Report): string {
 export function formatReportSubtitle(report: Report): string {
   return `${report.locationHint} · laatst gezien ${formatTime(report.lastSeenAt)}`;
 }
+
+/** Screen 5 title: "Heb je dit meisje gezien?", "Heb je deze jongen gezien?" or "Heb je dit kind gezien?". */
+export function formatSeenQuestion(gender: Gender | undefined): string {
+  if (gender === 'meisje') return 'Heb je dit meisje gezien?';
+  if (gender === 'jongen') return 'Heb je deze jongen gezien?';
+  return 'Heb je dit kind gezien?';
+}

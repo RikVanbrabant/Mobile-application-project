@@ -24,6 +24,8 @@ Cypress.Commands.add('visitApp', (path: string) => {
 });
 
 Cypress.Commands.add('login', (email: string, password = 'wachtwoord123') => {
+  // Start logged out, even when an earlier test or hook left a session behind
+  cy.clearAllLocalStorage();
   cy.visitApp('/login');
   cy.get('[data-testid="email-input"]').type(email);
   cy.get('[data-testid="password-input"]').type(password, { log: false });

@@ -1,14 +1,18 @@
+/** Puts Marina back in Koksijde (where Lotte's report is). */
+function resetMarinaToKoksijde() {
+  cy.login('marina@gmail.com');
+  cy.get('[data-testid="town-change-button"]').click();
+  cy.get('[data-testid="town-option-koksijde"]').click();
+  cy.contains('Actieve meldingen in Koksijde');
+}
+
 describe('F01 Town and reports', () => {
+  // Make sure every run starts and ends with Marina in Koksijde
+  before(resetMarinaToKoksijde);
+  after(resetMarinaToKoksijde);
+
   beforeEach(() => {
     cy.login('marina@gmail.com');
-  });
-
-  // Puts Marina back in Koksijde, even when a test failed halfway
-  after(() => {
-    cy.login('marina@gmail.com');
-    cy.get('[data-testid="town-change-button"]').click();
-    cy.get('[data-testid="town-option-koksijde"]').click();
-    cy.contains('Actieve meldingen in Koksijde');
   });
 
   it('shows the town of the user', () => {
@@ -20,6 +24,16 @@ describe('F01 Town and reports', () => {
     cy.contains('Meisje, 6 jaar');
     cy.contains('Sint-Idesbald, redderspost 4 · laatst gezien');
     cy.contains('Vermist');
+  });
+
+  it('opens a report from the list and shows its details', () => {
+    cy.contains('Meisje, 6 jaar').click();
+    cy.contains('KIND VERMIST IN KOKSIJDE');
+    cy.contains('Heb je dit meisje gezien?');
+    cy.contains('Lotte, 6 jaar');
+    cy.contains('Sint-Idesbald, redderspost 4');
+    cy.get('[data-testid="report-close-button"]').click();
+    cy.location('pathname').should('eq', '/');
   });
 
   it('opens a list with the ten towns from west to east, with the current one marked', () => {
@@ -47,5 +61,10 @@ describe('F01 Town and reports', () => {
 
     cy.reload();
     cy.contains('Actieve meldingen in Oostende');
+
+    // Back to Koksijde, so the next tests start from the same situation
+    cy.get('[data-testid="town-change-button"]').click();
+    cy.get('[data-testid="town-option-koksijde"]').click();
+    cy.contains('Actieve meldingen in Koksijde');
   });
 });

@@ -38,3 +38,11 @@ export async function getActiveReports(town: Town): Promise<Report[]> {
   if (error !== null) throw error;
   return data.map(toReport);
 }
+
+/** One active report, or undefined when it does not exist or is no longer active (RLS hides it). */
+export async function getReportById(id: string): Promise<Report | undefined> {
+  const { data, error } = await supabase.from('reports').select('*').eq('id', id).maybeSingle();
+
+  if (error !== null) throw error;
+  return data === null ? undefined : toReport(data);
+}

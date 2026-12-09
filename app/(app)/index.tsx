@@ -7,9 +7,13 @@ import { Stack } from '../../src/components/primitives/Stack';
 import { Text } from '../../src/components/primitives/Text';
 import { ReportListItem } from '../../src/components/ReportListItem';
 import { StyledButton } from '../../src/components/StyledButton';
+import { useAuthStore } from '../../src/state/useAuthStore';
 import { colors } from '../../src/theme';
+import { DEFAULT_TOWN } from '../../src/types/Town';
 
 export default function HomeScreen() {
+  const town = useAuthStore((state) => state.user?.town ?? DEFAULT_TOWN);
+
   return (
     <Screen padding="lg">
       <Stack flex={1} justify="space-between" gap="lg">
@@ -23,15 +27,15 @@ export default function HomeScreen() {
             <Row justify="space-between">
               <Stack>
                 <Text size="sm" color={colors.muted}>Jouw kustgemeente</Text>
-                <Text size="lg" weight="bold">Koksijde</Text>
+                <Text size="lg" weight="bold">{town}</Text>
               </Stack>
-              {/* changing the municipality comes later */}
+              {/* changing the town comes in step D */}
               <StyledButton label="Wijzigen" variant="soft" onPress={() => {}} />
             </Row>
           </Card>
 
           <Stack gap="sm">
-            <Text size="lg" weight="bold">Actieve meldingen in Koksijde</Text>
+            <Text size="lg" weight="bold">Actieve meldingen in {town}</Text>
             <ReportListItem
               title="Meisje, 6 jaar"
               subtitle="Sint-Idesbald · laatst gezien 14:32"

@@ -1,25 +1,26 @@
 import type { Session } from '@supabase/supabase-js';
+import { DEFAULT_TOWN, isTown } from '../types/Town';
 import { isRole, type User } from '../types/User';
 import { supabase } from './supabaseClient';
 
-/** Combines the Supabase session with our own profile (name + role). */
+/** Combines the Supabase session with our own profile (name, role and town). */
 async function toUser(session: Session): Promise<User> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('display_name, role')
+    .select('display_name, role, municipality')
     .eq('id', session.user.id)
     .single();
   if (error !== null) throw error;
 
-  const name: unknown = data.display_name;
-  const role: unknown = data.role;
   const email = session.user.email ?? '';
 
   return {
     id: session.user.id,
     email,
-    name: typeof name === 'string' ? name : email,
-    role: isRole(role) ? role : 'bezoeker',
+    name: data.display_name ?? email,
+    role: isRole(data.role) ? data.role : 'bezoeker',
+    // The database column is called `municipality`; in the app we call it `town`
+    town: isTown(data.municipality) ? data.municipality : DEFAULT_TOWN,
     token: session.access_token,
   };
 }

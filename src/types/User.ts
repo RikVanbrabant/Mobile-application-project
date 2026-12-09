@@ -1,3 +1,5 @@
+import type { Town } from './Town';
+
 export const ROLES = ['admin', 'redder', 'bezoeker'] as const;
 
 export type Role = (typeof ROLES)[number];
@@ -11,5 +13,6 @@ export interface User {
   email: string;
   name: string;
   role: Role;
+  town: Town;
   token: string;
 }

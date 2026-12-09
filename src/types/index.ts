@@ -1,2 +1,6 @@
 export type { User, Role } from './User';
 export { ROLES, isRole } from './User';
+export type { Town } from './Town';
+export { TOWNS, DEFAULT_TOWN, isTown } from './Town';
+export type { Report, Gender, ReportStatus } from './Report';
+export { GENDERS, REPORT_STATUSES, isGender, isReportStatus } from './Report';

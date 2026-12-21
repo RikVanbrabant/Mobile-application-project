@@ -1,0 +1,37 @@
+# Components
+
+
+## Always build from the primitives
+
+| Primitive | Use for | Important props |
+| --- | --- | --- |
+| `Text` | All text | `size` `sm` 12/16, `md` 14/20, `lg` 17/24, `xl` 28/32; `weight` `normal`/`medium`/`bold`; `heading` (Bricolage Grotesque); `color`; `align`; `numberOfLines` |
+| `Stack` | Vertical layout | `gap` `sm` 10, `md` 14, `lg` 16; `padding` `sm` 10, `md` 14, `lg` 20; `flex`; `justify`; `align` |
+| `Row` | Horizontal layout | `gap`; `align` (default `center`); `justify`; `wrap` |
+| `Screen` | Root of every screen | Sand background, scrollable; `padding` `sm` 8, `md` 16, `lg` 20 (screens use `lg`) |
+| `Card` | White blocks | Radius 20, padding 14, optional `onPress` |
+| `Badge` | Status labels | `variant` `default`, `success`, `warning`, `error` ("Vermist" = `error`) |
+| `InputField` | Text input | `label`, `error`, `keyboardType`, `autoCapitalize`, `secureTextEntry`, `testID`; height 48, radius 12, **fontSize 16** |
+| `Nav`, `NavItem` | Bottom menu | Active item in `sea`, others `muted` |
+| `Icon` | Ionicons | `name: IoniconsName`, `size`, `color` |
+
+Never use React Native's `Text` or `TextInput` directly in screens or app components; use the primitives. `View`, `Pressable`, `Modal` and `Image` may be used inside components for structure.
+
+## Existing app components (reuse, do not duplicate)
+
+- `StyledButton`: variants `alert` (orange-red: "Kind vermist melden", "Ik heb dit kind gezien"), `primary` (sea blue: main action, "{naam} is gevonden"), `soft` (seaSoft with sea text: "Wijzigen"), `secondary` (2 px ink border), `ghost` (text only, muted: "Sluiten", "Annuleren"); sizes `md` 48, `lg` 60, `xl` 80 (xl uses the heading font); `subtitle`, `isLoading`, `testID`.
+- `ReportListItem`: card with 56×56 photo, title, subtitle, badge "Vermist".
+- `ReportDetailsCard`: photo, name and age, description, tiles "Waar" and "Laatst gezien" of one report (screens 4 and 5).
+- `TownSheet`: the list of the ten towns that slides up from the bottom (React Native `Modal`); used on the start screen and in settings.
+- `PhotoPlaceholder`: striped frame, default height 200.
+- `InfoTile`: sand tile with label and bold value ("Waar", "Laatst gezien").
+- `BottomNav`: tabs, respects safe-area insets.
+- `auth/AuthLayout`, `auth/LoginForm`, `auth/SignupForm`.
+
+## New components
+
+- Create a new component when a piece of UI is used twice or makes a screen file longer than about 80 lines.
+- A component receives data and callbacks via props; it does not read stores unless it is a screen-level container (like `BottomNav`).
+- Every interactive element that a test needs gets a `testID` in kebab-case (`town-change-button`, `town-option-oostende`). On the web it becomes `data-testid`.
+- Accessibility: `accessibilityRole` on every `Pressable` (`button`, `link`, `tab`, `radio`), `accessibilityState={{ selected }}` for chosen options, `accessibilityLabel` when there is no visible text.
+- Touch targets are at least 44 px high; list options and buttons 48 px.

@@ -26,12 +26,24 @@ describe('F01 Town and reports', () => {
     cy.contains('Vermist');
   });
 
-  it('opens a report from the list and shows its details', () => {
+  it('opens a report from the list, shows its details and keeps it open after a reload', () => {
     cy.contains('Meisje, 6 jaar').click();
     cy.contains('KIND VERMIST IN KOKSIJDE');
     cy.contains('Heb je dit meisje gezien?');
     cy.contains('Lotte, 6 jaar');
     cy.contains('Sint-Idesbald, redderspost 4');
+
+    cy.reload();
+    cy.contains('Lotte, 6 jaar');
+    cy.location('pathname').should('include', '/melding/');
+
+    cy.get('[data-testid="report-close-button"]').click();
+    cy.location('pathname').should('eq', '/');
+  });
+
+  it('shows a message for a report that is not active', () => {
+    cy.visitApp('/melding/00000000-0000-0000-0000-000000000000');
+    cy.contains('Deze melding is niet meer actief.');
     cy.get('[data-testid="report-close-button"]').click();
     cy.location('pathname').should('eq', '/');
   });

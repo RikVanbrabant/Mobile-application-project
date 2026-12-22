@@ -20,6 +20,8 @@
 | `alertSoft` | `#FBE3D6` | Background of the badge "Vermist" |
 | `sea` | `#1F5F8B` | Primary buttons, active menu item, links, check marks |
 | `seaSoft` | `#E4EEF5` | "Wijzigen" button, tip block |
+| `safe` | `#166534` | Text of the green 'veilig bij de post' card |
+| `safeSoft` | `#D1FAE5` | Background of the green 'veilig bij de post' card |
 | `photo` | `#DCCDB0` | Small photo placeholder |
 | `photoSoft` | `#EFE3CB` | Large photo frame |
 | `photoBorder` | `#CDBB98` | Dashed border of the photo frame |

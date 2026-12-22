@@ -11,4 +11,5 @@
 - The static web build runs in Node: never touch `window` or `localStorage` without the `isServer` guard pattern from `supabaseClient.ts`.
 
 - **Naming:** the column `municipality` (in `profiles` and `reports`) is called `town` / `Town` in the app. Services translate it, just like `child_name` → `childName`. The column is not renamed.
+- Table `sightings`: reactions on a report. `author_name` is filled by the trigger `before_sighting_insert` from the author's profile, because users cannot read other profiles. RLS: insert only on active reports and `at_post` only for redder/admin; read own, own report, redder of the same town, admin.
 - The free Supabase project pauses after a week without use: resume it in the dashboard before testing or a demo.

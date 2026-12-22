@@ -85,6 +85,48 @@ export type Database = {
         }
         Relationships: []
       }
+      sightings: {
+        Row: {
+          author_id: string
+          author_name: string
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          post_name: string | null
+          report_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string
+          author_name?: string
+          created_at?: string
+          id?: string
+          kind: string
+          message?: string
+          post_name?: string | null
+          report_id: string
+        }
+        Update: {
+          author_id?: string
+          author_name?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          post_name?: string | null
+          report_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sightings_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

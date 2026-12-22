@@ -8,6 +8,8 @@ export const colors = {
   alertSoft: '#FBE3D6',
   sea: '#1F5F8B',
   seaSoft: '#E4EEF5',
+  safe: '#166534',
+  safeSoft: '#D1FAE5',
   photo: '#DCCDB0',
   photoSoft: '#EFE3CB',
   photoBorder: '#CDBB98',

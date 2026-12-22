@@ -4,3 +4,4 @@ export type { Town } from './Town';
 export { TOWNS, DEFAULT_TOWN, isTown } from './Town';
 export type { Report, Gender, ReportStatus } from './Report';
 export { GENDERS, REPORT_STATUSES, isGender, isReportStatus } from './Report';
+export type { PickedPhoto } from './Photo';

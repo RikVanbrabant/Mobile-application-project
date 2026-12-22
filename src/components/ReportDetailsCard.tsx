@@ -1,3 +1,4 @@
+import { Image, StyleSheet } from 'react-native';
 import type { Report } from '../types/Report';
 import { colors } from '../theme';
 import { formatTime } from '../utils/format';
@@ -17,7 +18,17 @@ export function ReportDetailsCard({ report }: ReportDetailsCardProps) {
   return (
     <Card>
       <Stack gap="md">
-        <PhotoPlaceholder />
+        {report.photoUrl !== undefined ? (
+          <Image
+            source={{ uri: report.photoUrl }}
+            style={styles.photo}
+            resizeMode="cover"
+            accessibilityLabel={`Foto van ${report.childName}`}
+            testID="report-photo"
+          />
+        ) : (
+          <PhotoPlaceholder />
+        )}
         <Stack>
           <Text size="lg" weight="bold">{report.childName}, {report.age} jaar</Text>
           <Text color={colors.muted}>{report.description}</Text>
@@ -30,3 +41,7 @@ export function ReportDetailsCard({ report }: ReportDetailsCardProps) {
     </Card>
   );
 }
+
+const styles = StyleSheet.create({
+  photo: { height: 200, width: '100%', borderRadius: 14 },
+});

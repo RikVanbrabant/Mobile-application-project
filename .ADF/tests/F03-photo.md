@@ -2,7 +2,7 @@
 
 - **Feature:** [`.ADF/features/F03-photo.md`](../features/F03-photo.md)
 - **Spec:** `cypress/e2e/photo.cy.ts` + manual checklist
-- **Status:** To do
+- **Status:** Cypress test passes; manual checklist still to do
 
 ## What must be tested
 
@@ -12,3 +12,7 @@ Cypress (web):
 
 By hand on the Android emulator, because Cypress cannot drive the camera, the gallery or Android permissions:
 - the items for F03 in [manual-android.md](manual-android.md)
+
+## Tests that exist
+
+- [x] shows the optional photo buttons in step 1

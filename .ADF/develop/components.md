@@ -19,12 +19,13 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 ## Existing app components (reuse, do not duplicate)
 
 - `StyledButton`: variants `alert` (orange-red: "Kind vermist melden", "Ik heb dit kind gezien"), `primary` (sea blue: main action, "{naam} is gevonden"), `soft` (seaSoft with sea text: "Wijzigen"), `secondary` (2 px ink border), `ghost` (text only, muted: "Sluiten", "Annuleren"); sizes `md` 48, `lg` 60, `xl` 80 (xl uses the heading font); `subtitle`, `isLoading`, `testID`.
-- `ReportListItem`: card with 56×56 photo, title, subtitle, badge "Vermist".
+- `ReportListItem`: card with a 56×56 photo (the child's photo when `photoUrl` is given, otherwise the placeholder), title, subtitle, badge "Vermist".
 - `ReportDetailsCard`: photo, name and age, description, tiles "Waar" and "Laatst gezien" of one report (screens 4 and 5).
 - `TownSheet`: the list of the ten towns that slides up from the bottom (React Native `Modal`); used on the start screen, in step 2 of reporting and in settings.
 - `ChoiceChips`: a row of buttons where one option can be chosen ("Meisje" / "Jongen", "Net nu" … "1 uur geleden"); chosen = `sea` background with white text; optional: tapping the chosen one again clears it.
 - `SelectField`: looks like an `InputField` but opens a picker when tapped (label, value, chevron icon); used for "Kustgemeente" in step 2 of reporting.
 - `PhotoPlaceholder`: striped frame, default height 200.
+- `PhotoPicker`: "Foto (niet verplicht)" with "Kies uit galerij" and "Neem foto", or the preview with "Foto verwijderen" (step 1 of reporting).
 - `InfoTile`: sand tile with label and bold value ("Waar", "Laatst gezien").
 - `BottomNav`: tabs, respects safe-area insets.
 - `auth/AuthLayout`, `auth/LoginForm`, `auth/SignupForm`.

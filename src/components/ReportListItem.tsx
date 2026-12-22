@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { colors } from '../theme';
 import { Badge } from './primitives/Badge';
 import { Card } from './primitives/Card';
@@ -9,15 +9,26 @@ interface ReportListItemProps {
   title: string;
   subtitle: string;
   onPress: () => void;
+  /** Signed URL of the child's photo; without it the placeholder is shown. */
+  photoUrl?: string;
 }
 
-export function ReportListItem({ title, subtitle, onPress }: ReportListItemProps) {
+export function ReportListItem({ title, subtitle, onPress, photoUrl }: ReportListItemProps) {
   return (
     <Card onPress={onPress}>
       <Row gap="sm">
-        <View style={styles.photo}>
-          <Text size="sm" color={colors.muted}>[Foto]</Text>
-        </View>
+        {photoUrl !== undefined ? (
+          <Image
+            source={{ uri: photoUrl }}
+            style={styles.image}
+            resizeMode="cover"
+            accessibilityLabel="Foto van het kind"
+          />
+        ) : (
+          <View style={styles.photo}>
+            <Text size="sm" color={colors.muted}>[Foto]</Text>
+          </View>
+        )}
         <View style={styles.text}>
           <Text weight="bold">{title}</Text>
           <Text size="sm" color={colors.muted}>{subtitle}</Text>
@@ -39,5 +50,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  image: { width: 56, height: 56, borderRadius: 12 },
   text: { flex: 1, gap: 2 },
 });

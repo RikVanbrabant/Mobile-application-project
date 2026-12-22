@@ -6,7 +6,7 @@
 - Give SQL as a complete script to paste in the Supabase SQL Editor, with a comment per block explaining what it does. Then regenerate `database.ts`.
 - Use only the publishable key (`EXPO_PUBLIC_SUPABASE_KEY`); never a service-role key in the app or repository. `.env` is never committed.
 - The Supabase URL has no `/rest/v1/` suffix.
-- Storage: private bucket `report-photos`, path `{userId}/{reportId}.jpg`; show photos with signed URLs from a service.
+- Storage: private bucket `report-photos` (max 5 MB, jpeg/png/webp). Path `{userId}/{reportId}.{jpg|png|webp}`: the first folder must be the uploader's user id (storage policy). The report id is generated in the app with `randomUUID()` from expo-crypto, so the photo is uploaded first and the report is then inserted with that id and `photo_path`. Photos are shown with signed URLs (valid one hour) from `photoService.getPhotoUrls`.
 - Realtime subscriptions are created in a service function that returns an unsubscribe function; the store calls it, and the screen cleans it up in its `useEffect` return.
 - The static web build runs in Node: never touch `window` or `localStorage` without the `isServer` guard pattern from `supabaseClient.ts`.
 

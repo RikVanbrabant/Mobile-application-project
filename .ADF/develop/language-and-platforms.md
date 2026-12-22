@@ -13,4 +13,5 @@
 - Development: Android emulator (from Android Studio) with Expo Go for SDK 52 (`npx expo start`, then `a`).
 - Builds: **EAS** in the cloud, as in the lessons: `eas build -p android --profile preview` gives an `.apk`. The `.env` file is not uploaded to EAS, so `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY` must be set as EAS environment variables.
 - Native-only APIs (camera, image picker) are wrapped in a service or component that also behaves sensibly on the web.
+- Native APIs are wrapped in a service: the camera and the gallery only through `src/services/imagePickerService.ts` (expo-image-picker). Permission texts are set in `app.json` (plugin `expo-image-picker`).
 - Permissions and native config go in `app.json` (`plugins`, `android.permissions`); a change there requires a new build for the `.apk`.

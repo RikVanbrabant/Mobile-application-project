@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { ChoiceChips, type ChoiceOption } from '../../../src/components/ChoiceChips';
 import { Card } from '../../../src/components/primitives/Card';
+import { PhotoPicker } from '../../../src/components/PhotoPicker';
 import { InputField } from '../../../src/components/primitives/InputField';
 import { Screen } from '../../../src/components/primitives/Screen';
 import { Stack } from '../../../src/components/primitives/Stack';
@@ -27,6 +28,10 @@ export default function ReportWhoScreen() {
   const setAge = useReportDraftStore((state) => state.setAge);
   const setGender = useReportDraftStore((state) => state.setGender);
   const setDescription = useReportDraftStore((state) => state.setDescription);
+  const photo = useReportDraftStore((state) => state.photo);
+  const photoError = useReportDraftStore((state) => state.photoError);
+  const choosePhoto = useReportDraftStore((state) => state.choosePhoto);
+  const removePhoto = useReportDraftStore((state) => state.removePhoto);
   const reset = useReportDraftStore((state) => state.reset);
   const [errors, setErrors] = useState<WhoErrors>({});
 
@@ -90,6 +95,13 @@ export default function ReportWhoScreen() {
                 multiline
                 error={errors.description}
                 testID="report-description-input"
+              />
+              <PhotoPicker
+                photo={photo}
+                error={photoError}
+                onPickFromLibrary={() => void choosePhoto('library')}
+                onTakePhoto={() => void choosePhoto('camera')}
+                onRemove={removePhoto}
               />
             </Stack>
           </Card>

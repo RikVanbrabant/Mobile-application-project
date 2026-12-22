@@ -27,7 +27,8 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 - `PhotoPlaceholder`: striped frame, default height 200.
 - `PhotoPicker`: "Foto (niet verplicht)" with "Kies uit galerij" and "Neem foto", or the preview with "Foto verwijderen" (step 1 of reporting).
 - `InfoTile`: sand tile with label and bold value ("Waar", "Laatst gezien").
-- `BottomNav`: tabs, respects safe-area insets.
+- `BottomNav`: tabs Start, Meldingen (Mijn meldingen) and Instellingen; respects safe-area insets.
+- `RoleBadge`: role as a badge: Bezoeker, Redder, Admin.
 - `SightingForm`: inline form in a card with one field, "Versturen" and "Annuleren" (reactions on screen 5).
 - `SightingList`: "Reacties" (optional `title`, e.g. "Reacties van anderen" on screen 4): green cards for "veilig bij de post" first, then the "gezien" reactions; "Nog geen reacties." when empty (screens 4 and 5).
 - `SightingActions`: the reaction buttons of screen 5 ("Ik heb dit kind gezien", for redder/admin also "Kind is bij onze redderspost"), or the one open `SightingForm`, and the thank-you text after sending.

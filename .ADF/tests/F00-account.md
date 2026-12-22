@@ -11,7 +11,7 @@
 - wrong password → "Inloggen mislukt. …"
 - valid login → start screen
 - not logged in and visiting `/` → `/login`
-- "Afmelden" → `/login`
+- "Afmelden" (on the settings screen since F06) → `/login`
 - link "Account maken" → signup screen
 
 ## Tests that exist
@@ -21,5 +21,5 @@
 - [x] shows a message for a wrong password
 - [x] logs in with a valid account and shows the start screen
 - [x] sends a visitor who is not logged in to the login screen
-- [x] logs out with "Afmelden"
+- [x] logs out with "Afmelden" (through the settings screen since F06)
 - [x] opens the signup screen from the login screen

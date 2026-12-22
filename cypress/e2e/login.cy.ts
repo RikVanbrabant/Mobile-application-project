@@ -33,7 +33,9 @@ describe('F00 Account', () => {
 
   it('logs out with "Afmelden"', () => {
     cy.login('marina@gmail.com');
-    cy.contains('Afmelden').click();
+    // "Afmelden" is on the settings screen since F06
+    cy.get('[role="tab"]').contains(/^Instellingen$/).click();
+    cy.get('[data-testid="settings-logout-button"]').click();
     cy.location('pathname').should('eq', '/login');
   });
 

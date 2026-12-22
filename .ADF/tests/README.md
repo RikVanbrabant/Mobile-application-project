@@ -54,4 +54,4 @@ After each test run, report: the specs run, passed/failed per test, the error fo
 | [F03](F03-photo.md) | manual checklist + `report-create.cy.ts` | Cypress test passes; manual checklist still to do |
 | [F04](F04-reactions.md) | `cypress/e2e/sightings.cy.ts` | Written, 7 tests pass |
 | [F05](F05-active-report-and-found.md) | `cypress/e2e/report-found.cy.ts` | Written, 8 tests pass |
-| [F06](F06-settings.md) | `cypress/e2e/settings.cy.ts` | To do |
+| [F06](F06-settings.md) | `cypress/e2e/settings.cy.ts` | Written, 9 tests pass |

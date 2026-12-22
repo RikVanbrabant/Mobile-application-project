@@ -5,7 +5,7 @@ import {
   logout as logoutService,
   signup as signupService,
 } from '../services/authService';
-import { updateTown } from '../services/profileService';
+import { updateDisplayName, updateTown } from '../services/profileService';
 import type { Town } from '../types/Town';
 import type { User } from '../types/User';
 
@@ -15,11 +15,14 @@ interface AuthState {
   isLoading: boolean;
   isInitializing: boolean;
   townError: string | undefined;
+  nameError: string | undefined;
   initialize: () => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   changeTown: (town: Town) => Promise<void>;
+  /** Returns true when the name was saved, so the screen can show "Naam opgeslagen.". */
+  changeName: (name: string) => Promise<boolean>;
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -28,6 +31,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   isLoading: false,
   isInitializing: true,
   townError: undefined,
+  nameError: undefined,
 
   initialize: async () => {
     try {
@@ -63,7 +67,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       await logoutService();
     } finally {
-      set({ user: undefined, isAuthenticated: false });
+      set({ user: undefined, isAuthenticated: false, nameError: undefined, townError: undefined });
     }
   },
 
@@ -79,6 +83,26 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     } catch (error: unknown) {
       console.error('Gemeente wijzigen mislukt:', error);
       set({ townError: 'Gemeente wijzigen mislukt. Probeer opnieuw.' });
+    }
+  },
+
+  changeName: async (name) => {
+    const { user } = get();
+    const trimmed = name.trim();
+    if (user === undefined) return false;
+    if (trimmed === '') {
+      set({ nameError: 'Vul je naam in.' });
+      return false;
+    }
+
+    try {
+      await updateDisplayName(user.id, trimmed);
+      set({ user: { ...user, name: trimmed }, nameError: undefined });
+      return true;
+    } catch (error: unknown) {
+      console.error('Naam opslaan mislukt:', error);
+      set({ nameError: 'Naam opslaan mislukt. Probeer opnieuw.' });
+      return false;
     }
   },
 }));

@@ -21,7 +21,18 @@ export function validateWho(input: { childName: string; age: string; description
   return errors;
 }
 
-/** True when at least one field has an error message. */
-export function hasErrors(errors: WhoErrors): boolean {
-  return Object.values(errors).some((message) => message !== undefined);
+/** Error messages of step 2 "Waar?"; a missing key means the field is fine. */
+export interface WhereErrors {
+  locationHint?: string;
+}
+
+export function validateWhere(input: { locationHint: string }): WhereErrors {
+  const errors: WhereErrors = {};
+  if (input.locationHint.trim() === '') errors.locationHint = 'Vul in waar je kind het laatst was.';
+  return errors;
+}
+
+/** True when at least one field has an error message (works for WhoErrors and WhereErrors). */
+export function hasErrors<T extends object>(errors: T): boolean {
+  return Object.values(errors).some((message: unknown) => message !== undefined);
 }

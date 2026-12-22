@@ -30,3 +30,19 @@ export interface Report {
   reporterId: string | undefined;
   createdAt: Date;
 }
+
+/** The choices for "Laatst gezien": how many minutes ago the child was last seen. */
+export const LAST_SEEN_MINUTES = [0, 5, 15, 30, 60] as const;
+
+export type LastSeenMinutes = (typeof LAST_SEEN_MINUTES)[number];
+
+/** What the app sends to create a report; the database fills in id, reporter, status and created_at. */
+export interface NewReport {
+  childName: string;
+  age: number;
+  gender: Gender | undefined;
+  description: string;
+  town: Town;
+  locationHint: string;
+  lastSeenAt: Date;
+}

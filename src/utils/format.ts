@@ -1,4 +1,4 @@
-import type { Gender, Report } from '../types/Report';
+import type { Gender, LastSeenMinutes, Report } from '../types/Report';
 
 /** "14:32" */
 export function formatTime(date: Date): string {
@@ -29,4 +29,11 @@ export function formatSeenQuestion(gender: Gender | undefined): string {
   if (gender === 'meisje') return 'Heb je dit meisje gezien?';
   if (gender === 'jongen') return 'Heb je deze jongen gezien?';
   return 'Heb je dit kind gezien?';
+}
+
+/** Label of a "Laatst gezien" choice: "Net nu", "5 min", "15 min", "30 min" or "1 uur geleden". */
+export function formatLastSeenOption(minutes: LastSeenMinutes): string {
+  if (minutes === 0) return 'Net nu';
+  if (minutes === 60) return '1 uur geleden';
+  return `${minutes} min`;
 }

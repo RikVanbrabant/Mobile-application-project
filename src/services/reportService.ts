@@ -1,5 +1,5 @@
 import type { Database } from '../types/database';
-import { isGender, isReportStatus, type Report } from '../types/Report';
+import { isGender, isReportStatus, type NewReport, type Report } from '../types/Report';
 import { isTown, type Town } from '../types/Town';
 import { supabase } from './supabaseClient';
 
@@ -45,4 +45,28 @@ export async function getReportById(id: string): Promise<Report | undefined> {
 
   if (error !== null) throw error;
   return data === null ? undefined : toReport(data);
+}
+
+/**
+ * Creates a report and returns it as stored.
+ * reporter_id and status are not sent: the database fills them in (auth.uid() and 'active')
+ * and the RLS policy "Melding maken" checks them.
+ */
+export async function createReport(input: NewReport): Promise<Report> {
+  const { data, error } = await supabase
+    .from('reports')
+    .insert({
+      child_name: input.childName,
+      age: input.age,
+      gender: input.gender ?? null,
+      description: input.description,
+      municipality: input.town,
+      location_hint: input.locationHint,
+      last_seen_at: input.lastSeenAt.toISOString(),
+    })
+    .select('*')
+    .single();
+
+  if (error !== null) throw error;
+  return toReport(data);
 }

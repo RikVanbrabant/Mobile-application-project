@@ -1,6 +1,5 @@
 # Components
 
-
 ## Always build from the primitives
 
 | Primitive | Use for | Important props |
@@ -11,7 +10,7 @@
 | `Screen` | Root of every screen | Sand background, scrollable; `padding` `sm` 8, `md` 16, `lg` 20 (screens use `lg`) |
 | `Card` | White blocks | Radius 20, padding 14, optional `onPress` |
 | `Badge` | Status labels | `variant` `default`, `success`, `warning`, `error` ("Vermist" = `error`) |
-| `InputField` | Text input | `label`, `error`, `keyboardType`, `autoCapitalize`, `secureTextEntry`, `testID`; height 48, radius 12, **fontSize 16** |
+| `InputField` | Text input | `label`, `error`, `placeholder`, `keyboardType` (`default`, `email-address`, `number-pad`), `autoCapitalize`, `secureTextEntry`, `multiline` (taller field for longer text), `testID`; height 48 (multiline 96), radius 12, **fontSize 16** |
 | `Nav`, `NavItem` | Bottom menu | Active item in `sea`, others `muted` |
 | `Icon` | Ionicons | `name: IoniconsName`, `size`, `color` |
 
@@ -22,7 +21,9 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 - `StyledButton`: variants `alert` (orange-red: "Kind vermist melden", "Ik heb dit kind gezien"), `primary` (sea blue: main action, "{naam} is gevonden"), `soft` (seaSoft with sea text: "Wijzigen"), `secondary` (2 px ink border), `ghost` (text only, muted: "Sluiten", "Annuleren"); sizes `md` 48, `lg` 60, `xl` 80 (xl uses the heading font); `subtitle`, `isLoading`, `testID`.
 - `ReportListItem`: card with 56×56 photo, title, subtitle, badge "Vermist".
 - `ReportDetailsCard`: photo, name and age, description, tiles "Waar" and "Laatst gezien" of one report (screens 4 and 5).
-- `TownSheet`: the list of the ten towns that slides up from the bottom (React Native `Modal`); used on the start screen and in settings.
+- `TownSheet`: the list of the ten towns that slides up from the bottom (React Native `Modal`); used on the start screen, in step 2 of reporting and in settings.
+- `ChoiceChips`: a row of buttons where one option can be chosen ("Meisje" / "Jongen", "Net nu" … "1 uur geleden"); chosen = `sea` background with white text; optional: tapping the chosen one again clears it.
+- `SelectField`: looks like an `InputField` but opens a picker when tapped (label, value, chevron icon); used for "Kustgemeente" in step 2 of reporting.
 - `PhotoPlaceholder`: striped frame, default height 200.
 - `InfoTile`: sand tile with label and bold value ("Waar", "Laatst gezien").
 - `BottomNav`: tabs, respects safe-area insets.
@@ -33,5 +34,5 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 - Create a new component when a piece of UI is used twice or makes a screen file longer than about 80 lines.
 - A component receives data and callbacks via props; it does not read stores unless it is a screen-level container (like `BottomNav`).
 - Every interactive element that a test needs gets a `testID` in kebab-case (`town-change-button`, `town-option-oostende`). On the web it becomes `data-testid`.
-- Accessibility: `accessibilityRole` on every `Pressable` (`button`, `link`, `tab`, `radio`), `accessibilityState={{ selected }}` for chosen options, `accessibilityLabel` when there is no visible text.
+- Accessibility: `accessibilityRole` on every `Pressable` (`button`, `link`, `tab`, `radio`), `aria-checked` for the chosen option of a choice (React Native Web ignores `accessibilityState`), `accessibilityLabel` when there is no visible text.
 - Touch targets are at least 44 px high; list options and buttons 48 px.

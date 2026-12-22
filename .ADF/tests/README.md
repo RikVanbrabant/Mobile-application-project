@@ -9,7 +9,6 @@ Instructions for the AI. You are the test agent for **Strandmaatje**. For every 
 - Shared commands: `cypress/support/commands.ts`.
 - One spec file per feature in `cypress/e2e/` (Cypress needs them there); this folder describes them.
 
-
 ## How to run
 
 1. Make sure the Supabase project is not paused (dashboard → "Resume").
@@ -17,7 +16,6 @@ Instructions for the AI. You are the test agent for **Strandmaatje**. For every 
 3. Terminal 2:
    - interactive: `npm run cypress:open` → E2E Testing → Chrome → choose a spec;
    - headless (all specs): `npm run cypress:run`.
-
 
 ## Test accounts
 
@@ -28,7 +26,6 @@ Instructions for the AI. You are the test agent for **Strandmaatje**. For every 
 | `bezoeker` | `marina@gmail.com` | `wachtwoord123` | Koksijde |
 
 Every test that changes data puts it back (e.g. town back to Koksijde, created reports closed with "Gevonden"), so specs can run in any order and repeatedly.
-
 
 ## Rules for writing tests
 
@@ -43,7 +40,6 @@ Every test that changes data puts it back (e.g. town back to Koksijde, created r
 - Native-only behaviour that Cypress cannot drive (camera, gallery, permissions on Android) is tested manually on the Android emulator with the checklist in [manual-android.md](manual-android.md); Cypress covers everything around it.
 - A test is only "done" when it passes in `npm run cypress:run`.
 
-
 ## Reporting
 
 After each test run, report: the specs run, passed/failed per test, the error for each failure, and whether the failure is in the app or in the test. Never hide or skip a failing test to make the run green.
@@ -53,7 +49,7 @@ After each test run, report: the specs run, passed/failed per test, the error fo
 | Feature | Cypress spec | Status |
 | --- | --- | --- |
 | [F00](F00-account.md) | `cypress/e2e/login.cy.ts` | Written, 7 tests pass |
-| [F01](F01-town-and-reports.md) | `cypress/e2e/town.cy.ts` | Written, 6 tests; "niet meer actief" still to do |
+| [F01](F01-town-and-reports.md) | `cypress/e2e/town.cy.ts` | Written, 7 tests pass |
 | [F02](F02-report-missing-child.md) | `cypress/e2e/report-create.cy.ts` | To do |
 | [F03](F03-photo.md) | manual checklist + `report-create.cy.ts` | To do |
 | [F04](F04-reactions.md) | `cypress/e2e/sightings.cy.ts` | To do |

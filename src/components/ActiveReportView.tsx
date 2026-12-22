@@ -17,7 +17,6 @@ interface ActiveReportViewProps {
   /** The "Gevonden" confirmation; when given it replaces the "{naam} is gevonden" button. */
   confirmation: React.ReactNode;
   onFound: () => void;
-  onCall: () => void;
   onClose: () => void;
 }
 
@@ -28,7 +27,6 @@ export function ActiveReportView({
   sightingsError,
   confirmation,
   onFound,
-  onCall,
   onClose,
 }: ActiveReportViewProps) {
   const colors = useColors();
@@ -57,8 +55,6 @@ export function ActiveReportView({
               testID="report-found-button"
             />
           )}
-          {/* "Bel 112" always stays reachable, also while confirming */}
-          <StyledButton label="Bel 112" variant="secondary" size="lg" onPress={onCall} testID="report-call-button" />
           <StyledButton label="Sluiten" variant="ghost" onPress={onClose} testID="report-close-button" />
         </Stack>
       </Stack>

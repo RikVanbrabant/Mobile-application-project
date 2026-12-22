@@ -25,16 +25,19 @@ export function Screen({ children, padding = 'md', scrollable = true }: ScreenPr
     );
   }
 
+  // The status bar space sits on a wrapper, not on the ScrollView: on Android content scrolls through a ScrollView's own padding
   return (
-    <ScrollView style={[styles.scroll, safeTop]} contentContainerStyle={[styles.content, styles[padding]]}>
-      {children}
-    </ScrollView>
+    <View style={[styles.container, safeTop]}>
+      <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, styles[padding]]}>
+        {children}
+      </ScrollView>
+    </View>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    scroll: { flex: 1, backgroundColor: colors.sand },
+    scroll: { flex: 1 },
     container: { flex: 1, backgroundColor: colors.sand },
     content: { flexGrow: 1 },
     none: {},

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActiveReportView } from '../../../src/components/ActiveReportView';
 import { ConfirmCard } from '../../../src/components/ConfirmCard';
@@ -169,7 +169,6 @@ export default function ReportScreen() {
         sightingsError={loadError}
         confirmation={confirmation}
         onFound={() => askConfirm('found')}
-        onCall={() => void Linking.openURL('tel:112')}
         onClose={() => router.navigate('/')}
       />
     );

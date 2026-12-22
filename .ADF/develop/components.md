@@ -35,7 +35,7 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 - `ConfirmCard`: confirmation shown on the screen instead of Alert, e.g. "Gevonden" and "Melding verwijderen".
 - `ActiveReportHeader`: orange-red header of screen 4 with the running timer.
 - `TipBlock`: light blue tip.
-- `ActiveReportView`: screen 4 "Melding actief" (header, report card, "Reacties van anderen", tip, "{naam} is gevonden", "Bel 112", "Sluiten"); receives everything via props.
+- `ActiveReportView`: screen 4 "Melding actief" (header, report card, "Reacties van anderen", tip, "{naam} is gevonden", "Sluiten"); receives everything via props.
 - `ReportActions`: "Kind gevonden" (redder of the town, admin) and "Melding verwijderen" (admin) on screen 5.
 - `auth/AuthLayout`, `auth/LoginForm`, `auth/SignupForm`.
 

@@ -86,7 +86,7 @@ describe('F05 Active report and "Gevonden"', () => {
     cy.contains(`We zoeken ${name}`);
     cy.contains('Blijf als het kan op de plek waar je kind vertrok, en verwittig ook de redders.');
     cy.get('[data-testid="report-found-button"]').should('contain', `${name} is gevonden`);
-    cy.get('[data-testid="report-call-button"]').should('contain', 'Bel 112');
+    cy.contains('Bel 112').should('not.exist');
   });
 
   it('shows another user screen 5 without closing rights', () => {

@@ -14,7 +14,6 @@ The parent who reported (persona Sofie) follows the search on one screen and clo
 - "Reacties van anderen": the reactions list from F04 (green cards for "veilig bij de post" first). **New reactions appear live**, without reloading. No reactions: "Nog geen reacties."
 - The tip block (light blue): "Blijf als het kan op de plek waar je kind vertrok, en verwittig ook de redders."
 - The blue button "{naam} is gevonden".
-- The button "Bel 112" (calls 112).
 - Editing a report ("Aanpassen") is **not** part of the app (decided 2026-12-08).
 
 ## Closing a report ("Gevonden")

@@ -2,7 +2,7 @@
 
 - **Feature:** [`.ADF/features/F02-report-missing-child.md`](../features/F02-report-missing-child.md)
 - **Spec:** `cypress/e2e/report-create.cy.ts`
-- **Status:** To do
+- **Status:** Written, 10 tests pass
 
 ## What must be tested
 
@@ -21,4 +21,17 @@
 ## Test data
 
 - Test reports use the name `Testkind <timestamp>` and the town **De Panne**, so they never disturb the F01 tests (Koksijde and Oostende).
-- There is no way yet to close a report (that comes with F05). Until then, test reports stay active in De Panne; the F05 tests will close them.
+- Test reports stay active in De Panne after the run; clean them up with the SQL in .ADF/tests/F05-active-report-and-found.md.
+
+## Tests that exist
+
+- [x] opens step 1 from the start screen
+- [x] shows the three messages when step 1 is empty
+- [x] rejects an age outside 0 to 17
+- [x] clears the fields when cancelling
+- [x] shows the user's own town in step 2
+- [x] keeps the data when going back
+- [x] requires the location
+- [x] sends a complete report and opens it
+- [x] shows the new report to another user in the chosen town
+- [x] lets a redder report too

@@ -2,7 +2,7 @@
 
 - **Feature:** [`.ADF/features/F03-photo.md`](../features/F03-photo.md)
 - **Spec:** `cypress/e2e/photo.cy.ts` + manual checklist
-- **Status:** Cypress test passes; manual checklist still to do
+- **Status:** Cypress test passes; manual checklist done
 
 ## What must be tested
 

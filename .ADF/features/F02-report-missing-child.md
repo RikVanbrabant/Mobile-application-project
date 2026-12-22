@@ -1,6 +1,6 @@
 # F02: Report a missing child (screens 2 and 3)
 
-**Status:** In progress
+**Status:** Done
 
 Two short screens, so a panicking parent (persona Sofie) is never overwhelmed. Every field has example text (persona Karim). All roles can report.
 

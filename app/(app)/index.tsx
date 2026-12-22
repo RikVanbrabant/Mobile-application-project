@@ -76,9 +76,6 @@ export default function HomeScreen() {
                 onPress={() => router.navigate({ pathname: '/melding/[id]', params: { id: report.id } })}
               />
             ))}
-            <Text size="sm" color={colors.muted}>
-              Je krijgt een melding zodra er in jouw gemeente een nieuwe bijkomt.
-            </Text>
           </Stack>
         </Stack>
 

@@ -9,8 +9,9 @@
     },
     "preview": {
       "distribution": "internal",
-      "ios": {
-        "simulator": true
+      "environment": "preview",
+      "android": {
+        "buildType": "apk"
       }
     },
     "production": {}

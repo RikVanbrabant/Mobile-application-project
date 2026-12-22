@@ -44,6 +44,7 @@ Personas (details in `README.md`): Sofie (36, panicking mother, one hand free), 
 - A lifeguard can only close reports in their own town (decided 2026-12-08).
 - The native app is built for **Android only** (decided 2026-12-15).
 - Native feature for assignment 2: **camera/photo upload** (F03).
+- Push notifications are not part of the app (decided 2026-12-22): the required native feature is the camera/photo upload (F03), and the theme setting (F06) is a settings takeover.
 
 ## Features
 
@@ -53,9 +54,8 @@ One file per feature. Each file says what the user sees (exact Dutch texts), who
 | --- | --- |
 | [F00: Account (login, signup, logout)](F00-account.md) | Done (1.0.0) |
 | [F01: Town and reports per town (start screen)](F01-town-and-reports.md) | Done |
-| [F02: Report a missing child (screens 2 and 3)](F02-report-missing-child.md) | In progress |
-| [F03: Photo of the child (native feature)](F03-photo.md) | To do |
+| [F02: Report a missing child (screens 2 and 3)](F02-report-missing-child.md) | Done |
+| [F03: Photo of the child (native feature)](F03-photo.md) | Done |
 | [F04: Reactions: "Ik heb dit kind gezien" and "Kind is bij onze redderspost" (screen 5)](F04-reactions.md) | Done |
 | [F05: Active report and "Gevonden" (screen 4)](F05-active-report-and-found.md) | Done |
 | [F06: Settings screen](F06-settings.md) | Done |
-| [F07: Push notification for a new report (optional)](F07-push-notifications.md) | To do (optional) |

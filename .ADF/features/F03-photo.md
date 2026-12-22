@@ -1,6 +1,6 @@
 # F03: Photo of the child (native feature)
 
-**Status:** In progress
+**Status:** Done
 
 This is the native feature of assignment 2: the app uses the phone's **camera** and **photo gallery** (`expo-image-picker`). A photo helps beachgoers (persona Mia) recognise the child fast. The photo is optional, so a panicking parent is never slowed down.
 

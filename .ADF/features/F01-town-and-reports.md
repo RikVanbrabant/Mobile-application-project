@@ -1,6 +1,6 @@
 # F01: Town and reports per town (start screen)
 
-**Status:** Done (choosing a town, the list per town and screen 5 work; reloading on a report and the "niet meer actief" message are still to do)
+**Status:** Done
 
 - The start screen shows the title "Strandmaatje", the subtitle "Samen vermiste kinderen terugvinden aan de kust", and a card "Jouw kustgemeente" with the user's town and a button "Wijzigen".
 - "Wijzigen" opens a list that **slides up from the bottom** (not a dropdown) with the title "Kies je kustgemeente", the ten towns west to east, and a check mark next to the current one. Tapping one saves it in the profile, closes the list and reloads the reports. Tapping outside the list or the Android back button closes it without changes. If saving fails: "Gemeente wijzigen mislukt. Probeer opnieuw."

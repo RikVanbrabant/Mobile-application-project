@@ -85,7 +85,6 @@ Strandmaatje maakt van iedereen op hetzelfde strand een extra paar ogen. Locatie
   - [ ] Kustgemeente kiezen
 - [ ] **2.0: native app** (opdracht 2, deadline 31/12)
   - [ ] Builds voor Android en iOS met EAS
-  - [ ] Pushmelding bij een nieuwe melding in je gemeente
   - [ ] Foto van het kind (galerij of camera) en optionele kaartpin
   - [ ] Rechten per rol (redders en admins)
   - [ ] E2E-tests met Cypress

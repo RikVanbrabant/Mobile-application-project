@@ -2,7 +2,7 @@
   "expo": {
     "name": "Strandmaatje",
     "slug": "strandmaatje",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "strandmaatje",
@@ -12,6 +12,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "be.rikvanbrabant.strandmaatje",
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#C2410C"

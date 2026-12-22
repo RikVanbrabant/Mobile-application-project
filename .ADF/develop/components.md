@@ -42,7 +42,7 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 ## New components
 
 - Create a new component when a piece of UI is used twice or makes a screen file longer than about 80 lines.
-- A component receives data and callbacks via props; it does not read stores unless it is a screen-level container (like `BottomNav`).
+- A component receives data and callbacks via props; it does not read stores unless it is a screen-level container (like `BottomNav`). The only exception: every component may call `useColors()` for the active theme; that hook is the only store a presentational component may read.
 - Every interactive element that a test needs gets a `testID` in kebab-case (`town-change-button`, `town-option-oostende`). On the web it becomes `data-testid`.
 - Accessibility: `accessibilityRole` on every `Pressable` (`button`, `link`, `tab`, `radio`), `aria-checked` for the chosen option of a choice (React Native Web ignores `accessibilityState`), `accessibilityLabel` when there is no visible text.
 - Touch targets are at least 44 px high; list options and buttons 48 px.

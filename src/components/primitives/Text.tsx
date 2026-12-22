@@ -1,5 +1,6 @@
 import { Text as RNText, StyleSheet } from 'react-native';
-import { colors, fonts } from '../../theme';
+import { fonts } from '../../theme';
+import { useColors } from '../../theme/useColors';
 
 interface TextProps {
   children: React.ReactNode;
@@ -20,10 +21,12 @@ export function Text({
   align = 'left',
   numberOfLines,
 }: TextProps) {
+  const colors = useColors();
+
   return (
     <RNText
       style={[
-        styles.base,
+        { color: colors.ink },
         styles[size],
         { fontFamily: fontFor(heading, weight), textAlign: align },
         color !== undefined && { color },
@@ -43,7 +46,6 @@ function fontFor(heading: boolean, weight: 'normal' | 'medium' | 'bold'): string
 }
 
 const styles = StyleSheet.create({
-  base: { color: colors.ink },
   sm: { fontSize: 12, lineHeight: 16 },
   md: { fontSize: 14, lineHeight: 20 },
   lg: { fontSize: 17, lineHeight: 24 },

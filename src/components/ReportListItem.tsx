@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { Badge } from './primitives/Badge';
 import { Card } from './primitives/Card';
 import { Row } from './primitives/Row';
@@ -14,6 +16,9 @@ interface ReportListItemProps {
 }
 
 export function ReportListItem({ title, subtitle, onPress, photoUrl }: ReportListItemProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <Card onPress={onPress}>
       <Row gap="sm">
@@ -41,15 +46,17 @@ export function ReportListItem({ title, subtitle, onPress, photoUrl }: ReportLis
   );
 }
 
-const styles = StyleSheet.create({
-  photo: {
-    width: 56,
-    height: 56,
-    borderRadius: 12,
-    backgroundColor: colors.photo,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  image: { width: 56, height: 56, borderRadius: 12 },
-  text: { flex: 1, gap: 2 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    photo: {
+      width: 56,
+      height: 56,
+      borderRadius: 12,
+      backgroundColor: colors.photo,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    image: { width: 56, height: 56, borderRadius: 12 },
+    text: { flex: 1, gap: 2 },
+  });
+}

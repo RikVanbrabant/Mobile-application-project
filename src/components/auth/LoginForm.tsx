@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '../../state/useAuthStore';
-import { colors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 import { InputField } from '../primitives/InputField';
 import { Stack } from '../primitives/Stack';
 import { Text } from '../primitives/Text';
@@ -12,6 +12,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ initialEmail = '', notice }: LoginFormProps) {
+  const colors = useColors();
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);

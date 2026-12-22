@@ -1,4 +1,4 @@
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { Card } from './primitives/Card';
 import { Stack } from './primitives/Stack';
 import { Text } from './primitives/Text';
@@ -15,6 +15,8 @@ interface ConfirmCardProps {
 
 /** A confirmation shown on the screen itself (Alert.alert does nothing on the web). */
 export function ConfirmCard({ message, confirmLabel, onConfirm, onCancel, isLoading, error }: ConfirmCardProps) {
+  const colors = useColors();
+
   return (
     <Card>
       <Stack gap="md">

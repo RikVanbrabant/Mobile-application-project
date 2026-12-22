@@ -2,7 +2,7 @@
 
 - **Feature:** [`.ADF/features/F06-settings.md`](../features/F06-settings.md)
 - **Spec:** `cypress/e2e/settings.cy.ts`
-- **Status:** Written, 9 tests pass
+- **Status:** Written, 11 tests pass
 
 ## What must be tested
 
@@ -13,6 +13,8 @@
 - changing the town in settings shows the new town on the start screen (then it is put back to Koksijde)
 - "Afmelden" in settings goes to the login screen
 - the bottom menu no longer has "Afmelden"
+- the theme is "Systeem" by default
+- choosing "Donker" switches the colours right away and is still chosen after a reload; "Licht" switches back
 
 ## Test data
 
@@ -30,3 +32,5 @@
 - [x] changes the town from settings
 - [x] logs out from settings
 - [x] no longer has "Afmelden" in the bottom menu
+- [x] uses the system theme by default
+- [x] switches to the dark theme and keeps it after a reload

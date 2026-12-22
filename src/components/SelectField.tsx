@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { Icon } from './primitives/Icon';
 import { Text } from './primitives/Text';
 
@@ -12,6 +14,9 @@ interface SelectFieldProps {
 
 /** Looks like an InputField, but opens a picker (e.g. the TownSheet) when tapped. */
 export function SelectField({ label, value, onPress, testID }: SelectFieldProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <View style={styles.container}>
       <Text size="sm" weight="bold">{label}</Text>
@@ -29,18 +34,20 @@ export function SelectField({ label, value, onPress, testID }: SelectFieldProps)
   );
 }
 
-const styles = StyleSheet.create({
-  container: { gap: 6 },
-  field: {
-    height: 48,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: colors.sand,
-    borderWidth: 2,
-    borderColor: colors.sand,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  pressed: { opacity: 0.85 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    container: { gap: 6 },
+    field: {
+      height: 48,
+      paddingHorizontal: 14,
+      borderRadius: 12,
+      backgroundColor: colors.sand,
+      borderWidth: 2,
+      borderColor: colors.sand,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    pressed: { opacity: 0.85 },
+  });
+}

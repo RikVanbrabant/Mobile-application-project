@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import type { Town } from '../types/Town';
 import { formatElapsed } from '../utils/format';
 import { Stack } from './primitives/Stack';
@@ -19,6 +20,9 @@ function secondsSince(date: Date): number {
 
 /** Orange-red header of screen 4 with the time since the report was made, counting up every second. */
 export function ActiveReportHeader({ childName, town, createdAt }: ActiveReportHeaderProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   const [seconds, setSeconds] = useState(() => secondsSince(createdAt));
 
   useEffect(() => {
@@ -30,16 +34,18 @@ export function ActiveReportHeader({ childName, town, createdAt }: ActiveReportH
   return (
     <View style={styles.header}>
       <Stack gap="sm">
-        <Text size="sm" weight="bold" color={colors.white}>
+        <Text size="sm" weight="bold" color={colors.onAccent}>
           {`MELDING ACTIEF · ${formatElapsed(seconds)}`}
         </Text>
-        <Text size="xl" heading color={colors.white}>{`We zoeken ${childName}`}</Text>
-        <Text color={colors.white}>{`Iedereen met de app in ${town} ziet je melding`}</Text>
+        <Text size="xl" heading color={colors.onAccent}>{`We zoeken ${childName}`}</Text>
+        <Text color={colors.onAccent}>{`Iedereen met de app in ${town} ziet je melding`}</Text>
       </Stack>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  header: { backgroundColor: colors.alert, borderRadius: 20, padding: 20 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    header: { backgroundColor: colors.alert, borderRadius: 20, padding: 20 },
+  });
+}

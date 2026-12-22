@@ -14,3 +14,4 @@ Short records of decisions that shape the code. Do not go against them without a
 | 8 | **No loading spinner**; screens show an empty sand background for the split second they load | Rik's choice for a calm UI |
 | 9 | Static web output (`web.output: "static"`); Cypress waits for hydration with `cy.visitApp` | Needed for the PWA on Vercel; tests must not click before React takes over |
 | 10 | No `Alert.alert`; confirmations are a `ConfirmCard` on the screen | `Alert.alert` does nothing on the web (PWA and Cypress) |
+| 11 | Theme choice is stored on the device (AsyncStorage), not in the profile | It is a preference per device, works before login and needs no database change |

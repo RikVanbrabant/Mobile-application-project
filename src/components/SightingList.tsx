@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import type { Sighting } from '../types/Sighting';
 import { formatTime } from '../utils/format';
 import { Card } from './primitives/Card';
@@ -15,6 +17,9 @@ interface SightingListProps {
 
 /** "Reacties": green cards for "veilig bij de post" first, then the "gezien" reactions (screens 4 and 5). */
 export function SightingList({ childName, sightings, title = 'Reacties' }: SightingListProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   // The service sorts newest first, so filtering keeps that order within each group
   const atPost = sightings.filter((sighting) => sighting.kind === 'at_post');
   const seen = sightings.filter((sighting) => sighting.kind === 'seen');
@@ -50,6 +55,8 @@ export function SightingList({ childName, sightings, title = 'Reacties' }: Sight
   );
 }
 
-const styles = StyleSheet.create({
-  safeCard: { backgroundColor: colors.safeSoft, borderRadius: 20, padding: 14, gap: 2 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    safeCard: { backgroundColor: colors.safeSoft, borderRadius: 20, padding: 14, gap: 2 },
+  });
+}

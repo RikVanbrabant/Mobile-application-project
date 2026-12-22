@@ -9,7 +9,7 @@ import { Stack } from '../../../src/components/primitives/Stack';
 import { Text } from '../../../src/components/primitives/Text';
 import { StyledButton } from '../../../src/components/StyledButton';
 import { useReportDraftStore } from '../../../src/state/useReportDraftStore';
-import { colors } from '../../../src/theme';
+import { useColors } from '../../../src/theme/useColors';
 import { GENDERS, type Gender } from '../../../src/types/Report';
 import { formatGenderLabel } from '../../../src/utils/format';
 import { hasErrors, validateWho, type WhoErrors } from '../../../src/utils/reportValidation';
@@ -20,6 +20,8 @@ const GENDER_OPTIONS: ChoiceOption<Gender>[] = GENDERS.map((gender) => ({
 }));
 
 export default function ReportWhoScreen() {
+  const colors = useColors();
+
   const childName = useReportDraftStore((state) => state.childName);
   const age = useReportDraftStore((state) => state.age);
   const gender = useReportDraftStore((state) => state.gender);

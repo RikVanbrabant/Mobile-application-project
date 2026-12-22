@@ -1,19 +1,26 @@
+import { useMemo } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import type { ThemeColors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 
 interface NavProps {
   children: React.ReactNode;
 }
 
 export function Nav({ children }: NavProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return <View style={styles.base}>{children}</View>;
 }
 
-const styles = StyleSheet.create({
-  base: {
-    flexDirection: 'row',
-    backgroundColor: colors.white,
-    borderTopWidth: 1,
-    borderTopColor: colors.line,
-  },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    base: {
+      flexDirection: 'row',
+      backgroundColor: colors.surface,
+      borderTopWidth: 1,
+      borderTopColor: colors.line,
+    },
+  });
+}

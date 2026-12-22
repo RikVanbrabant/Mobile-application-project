@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { Card } from './primitives/Card';
 import { InputField } from './primitives/InputField';
 import { Stack } from './primitives/Stack';
@@ -33,6 +33,7 @@ export function SightingForm({
   inputTestID,
   submitTestID,
 }: SightingFormProps) {
+  const colors = useColors();
   const [text, setText] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);
 

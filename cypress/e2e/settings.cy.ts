@@ -110,4 +110,25 @@ describe('F06 Settings screen', () => {
     cy.contains('Jouw kustgemeente');
     cy.contains('Afmelden').should('not.exist');
   });
+
+  it('uses the system theme by default', () => {
+    cy.login('marina@gmail.com');
+    openSettings();
+    cy.get('[data-testid="settings-theme-system"]').should('have.attr', 'aria-checked', 'true');
+  });
+
+  it('switches to the dark theme and keeps it after a reload', () => {
+    cy.login('marina@gmail.com');
+    openSettings();
+    cy.get('[data-testid="settings-theme-dark"]').click();
+    // Dark ink
+    cy.get('[data-testid="settings-name-input"]').should('have.css', 'color', 'rgb(241, 236, 226)');
+
+    cy.reload();
+    cy.get('[data-testid="settings-theme-dark"]').should('have.attr', 'aria-checked', 'true');
+
+    // Back to light: light ink (cy.login clears the stored choice for the next tests anyway)
+    cy.get('[data-testid="settings-theme-light"]').click();
+    cy.get('[data-testid="settings-name-input"]').should('have.css', 'color', 'rgb(21, 37, 58)');
+  });
 });

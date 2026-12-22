@@ -1,5 +1,5 @@
 import { Image, StyleSheet, View } from 'react-native';
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import type { PickedPhoto } from '../types/Photo';
 import { Row } from './primitives/Row';
 import { Stack } from './primitives/Stack';
@@ -16,6 +16,8 @@ interface PhotoPickerProps {
 
 /** "Foto (niet verplicht)": two buttons to add a photo, or the preview with "Foto verwijderen". */
 export function PhotoPicker({ photo, error, onPickFromLibrary, onTakePhoto, onRemove }: PhotoPickerProps) {
+  const colors = useColors();
+
   return (
     <Stack gap="sm">
       <Text size="sm" weight="bold">Foto (niet verplicht)</Text>

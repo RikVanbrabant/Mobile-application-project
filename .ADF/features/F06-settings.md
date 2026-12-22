@@ -19,6 +19,7 @@ Every user can see their account and change their name and coastal town. The rol
   - Saved: "Naam opgeslagen."
   - Failed: "Naam opslaan mislukt. Probeer opnieuw."
 - **Kustgemeente** (card): the field "Kustgemeente" with the current town; tapping it opens the same list as F01 ("Kies je kustgemeente"). The choice is saved in the profile right away (same behaviour and error as on the start screen), and the start screen shows the new town.
+- **Weergave** (card): "Thema" with three buttons "Systeem", "Licht" and "Donker", and below it the text "Systeem volgt de instelling van je toestel." The whole app switches colours right away. The choice is saved on the device (not in the profile) and is still there after closing the app. Default: "Systeem".
 - **Afmelden**: logs out and returns to the login screen.
 
 ## Rules (enforced in the database)

@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 import { Icon, type IoniconsName } from './Icon';
 import { Text } from './Text';
 
@@ -11,6 +11,7 @@ interface NavItemProps {
 }
 
 export function NavItem({ label, onPress, active = false, icon }: NavItemProps) {
+  const colors = useColors();
   const color = active ? colors.sea : colors.muted;
 
   return (

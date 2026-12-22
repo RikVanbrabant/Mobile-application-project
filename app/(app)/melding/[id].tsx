@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ActiveReportView } from '../../../src/components/ActiveReportView';
@@ -15,13 +15,17 @@ import { StyledButton } from '../../../src/components/StyledButton';
 import { useAuthStore } from '../../../src/state/useAuthStore';
 import { useReportStore } from '../../../src/state/useReportStore';
 import { useSightingStore } from '../../../src/state/useSightingStore';
-import { colors } from '../../../src/theme';
+import type { ThemeColors } from '../../../src/theme';
+import { useColors } from '../../../src/theme/useColors';
 import type { SightingKind } from '../../../src/types/Sighting';
 import { formatSeenQuestion } from '../../../src/utils/format';
 
 type Confirm = 'found' | 'delete';
 
 export default function ReportScreen() {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useAuthStore((state) => state.user);
   const report = useReportStore((state) => state.selectedReport);
@@ -226,6 +230,8 @@ export default function ReportScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.alert },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: colors.alert },
+  });
+}

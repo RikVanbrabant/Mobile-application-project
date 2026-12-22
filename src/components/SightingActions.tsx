@@ -1,4 +1,4 @@
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import type { SightingKind } from '../types/Sighting';
 import { Text } from './primitives/Text';
 import { SightingForm } from './SightingForm';
@@ -27,6 +27,8 @@ export function SightingActions({
   onSubmit,
   onCancel,
 }: SightingActionsProps) {
+  const colors = useColors();
+
   if (openForm === 'seen') {
     return (
       <SightingForm

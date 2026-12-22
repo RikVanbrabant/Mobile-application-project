@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet } from 'react-native';
-import { colors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 import { Card } from '../primitives/Card';
 import { Screen } from '../primitives/Screen';
 import { Stack } from '../primitives/Stack';
@@ -15,6 +15,8 @@ interface AuthLayoutProps {
 }
 
 export function AuthLayout({ title, subtitle, children, switchText, switchLabel, onSwitch }: AuthLayoutProps) {
+  const colors = useColors();
+
   return (
     <Screen padding="lg">
       <Stack flex={1} justify="center" gap="lg">

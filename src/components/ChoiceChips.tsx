@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { Row } from './primitives/Row';
 import { Text } from './primitives/Text';
 
@@ -26,6 +28,9 @@ export function ChoiceChips<T extends string | number>({
   onClear,
   testIDPrefix,
 }: ChoiceChipsProps<T>) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <Row gap="sm" wrap>
       {options.map((option) => {
@@ -42,7 +47,7 @@ export function ChoiceChips<T extends string | number>({
             testID={`${testIDPrefix}-${option.value}`}
             style={({ pressed }) => [styles.chip, isSelected && styles.chipSelected, pressed && styles.pressed]}
           >
-            <Text weight={isSelected ? 'bold' : 'medium'} color={isSelected ? colors.white : colors.ink}>
+            <Text weight={isSelected ? 'bold' : 'medium'} color={isSelected ? colors.onAccent : colors.ink}>
               {option.label}
             </Text>
           </Pressable>
@@ -52,17 +57,19 @@ export function ChoiceChips<T extends string | number>({
   );
 }
 
-const styles = StyleSheet.create({
-  chip: {
-    minHeight: 44,
-    paddingHorizontal: 16,
-    borderRadius: 999,
-    borderWidth: 2,
-    borderColor: colors.sand,
-    backgroundColor: colors.sand,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  chipSelected: { backgroundColor: colors.sea, borderColor: colors.sea },
-  pressed: { opacity: 0.85 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    chip: {
+      minHeight: 44,
+      paddingHorizontal: 16,
+      borderRadius: 999,
+      borderWidth: 2,
+      borderColor: colors.sand,
+      backgroundColor: colors.sand,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    chipSelected: { backgroundColor: colors.sea, borderColor: colors.sea },
+    pressed: { opacity: 0.85 },
+  });
+}

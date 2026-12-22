@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../theme';
+import type { ThemeColors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { TOWNS, type Town } from '../types/Town';
 import { Icon } from './primitives/Icon';
 import { Stack } from './primitives/Stack';
@@ -20,6 +22,9 @@ function toTestId(town: Town): string {
 
 /** A list of the ten coastal towns that slides up from the bottom of the screen. */
 export function TownSheet({ visible, selected, onSelect, onClose }: TownSheetProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   const insets = useSafeAreaInsets();
 
   return (
@@ -68,35 +73,37 @@ export function TownSheet({ visible, selected, onSelect, onClose }: TownSheetPro
   );
 }
 
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: colors.overlay,
-  },
-  backdrop: { flex: 1 },
-  sheet: {
-    backgroundColor: colors.white,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    paddingHorizontal: 20,
-    paddingTop: 10,
-  },
-  handle: {
-    alignSelf: 'center',
-    width: 40,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: colors.line,
-    marginBottom: 14,
-  },
-  option: {
-    minHeight: 48,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  optionSelected: { backgroundColor: colors.seaSoft },
-  pressed: { backgroundColor: colors.sand },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    overlay: {
+      flex: 1,
+      backgroundColor: colors.overlay,
+    },
+    backdrop: { flex: 1 },
+    sheet: {
+      backgroundColor: colors.surface,
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      paddingHorizontal: 20,
+      paddingTop: 10,
+    },
+    handle: {
+      alignSelf: 'center',
+      width: 40,
+      height: 4,
+      borderRadius: 2,
+      backgroundColor: colors.line,
+      marginBottom: 14,
+    },
+    option: {
+      minHeight: 48,
+      paddingHorizontal: 14,
+      borderRadius: 12,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    optionSelected: { backgroundColor: colors.seaSoft },
+    pressed: { backgroundColor: colors.sand },
+  });
+}

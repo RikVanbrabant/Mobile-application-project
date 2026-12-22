@@ -16,8 +16,10 @@ Expo SDK 52, React Native 0.76, React 18.3, Expo Router v4 with typed routes, Zu
 | `src/state/` | Zustand stores (`useXxxStore.ts`) | The only layer components get data and actions from. |
 | `src/services/` | Supabase access (`xxxService.ts`) | The only layer that imports `supabase`. |
 | `src/types/` | Domain types and type guards | One concept per file (`User.ts`, `Report.ts`, `Town.ts`); `database.ts` is generated (never edit it by hand). |
-| `src/theme/` | `colors` and `fonts` | The only place where colour values and font names are written. |
+| `src/theme/` | `lightColors`, `darkColors`, `fonts` (`index.ts`) and the hooks `useColors()` / `useIsDark()` (`useColors.ts`) | The only place where colour values and font names are written. |
 | `src/utils/` | Small pure helpers (formatting) | No React, no Supabase. |
+
+**Theme:** `src/state/useThemeStore.ts` holds the choice "Systeem", "Licht" or "Donker"; `src/services/settingsService.ts` stores it on the device (AsyncStorage) and is the only file that reads or writes it; `src/theme/useColors.ts` turns it into the active palette.
 
 **One thing per file:** one component, one store, one service or one type concept per file, named after what it exports (`ReportListItem.tsx` exports `ReportListItem`). Use named exports (`export function X`) everywhere except route files.
 

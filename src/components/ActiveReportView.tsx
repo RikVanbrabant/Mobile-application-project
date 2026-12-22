@@ -1,4 +1,4 @@
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import type { Report } from '../types/Report';
 import type { Sighting } from '../types/Sighting';
 import { ActiveReportHeader } from './ActiveReportHeader';
@@ -31,6 +31,8 @@ export function ActiveReportView({
   onCall,
   onClose,
 }: ActiveReportViewProps) {
+  const colors = useColors();
+
   return (
     <Screen padding="lg">
       <Stack flex={1} justify="space-between" gap="lg">

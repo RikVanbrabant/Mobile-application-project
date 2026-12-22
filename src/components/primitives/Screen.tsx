@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { ScrollView, View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors } from '../../theme';
+import type { ThemeColors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 
 interface ScreenProps {
   children: React.ReactNode;
@@ -11,6 +13,8 @@ interface ScreenProps {
 export function Screen({ children, padding = 'md', scrollable = true }: ScreenProps) {
   // Keep content below the phone's status bar (clock, battery); 0 on the web
   const insets = useSafeAreaInsets();
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const safeTop = { paddingTop: insets.top };
 
   if (!scrollable) {
@@ -28,12 +32,14 @@ export function Screen({ children, padding = 'md', scrollable = true }: ScreenPr
   );
 }
 
-const styles = StyleSheet.create({
-  scroll: { flex: 1, backgroundColor: colors.sand },
-  container: { flex: 1, backgroundColor: colors.sand },
-  content: { flexGrow: 1 },
-  none: {},
-  sm: { padding: 8 },
-  md: { padding: 16 },
-  lg: { padding: 20 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    scroll: { flex: 1, backgroundColor: colors.sand },
+    container: { flex: 1, backgroundColor: colors.sand },
+    content: { flexGrow: 1 },
+    none: {},
+    sm: { padding: 8 },
+    md: { padding: 16 },
+    lg: { padding: 20 },
+  });
+}

@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import { TextInput, View, StyleSheet } from 'react-native';
-import { colors, fonts } from '../../theme';
+import { fonts, type ThemeColors } from '../../theme';
+import { useColors } from '../../theme/useColors';
 import { Text } from './Text';
 
 interface InputFieldProps {
@@ -28,6 +30,9 @@ export function InputField({
   multiline = false,
   testID,
 }: InputFieldProps) {
+  const colors = useColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <View style={styles.container}>
       <Text size="sm" weight="bold">{label}</Text>
@@ -49,19 +54,21 @@ export function InputField({
   );
 }
 
-const styles = StyleSheet.create({
-  container: { gap: 6 },
-  input: {
-    height: 48,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: colors.sand,
-    borderWidth: 2,
-    borderColor: colors.sand,
-    fontFamily: fonts.body,
-    fontSize: 16,
-    color: colors.ink,
-  },
-  multiline: { height: 96, paddingTop: 12, textAlignVertical: 'top' },
-  inputError: { borderColor: colors.alert },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    container: { gap: 6 },
+    input: {
+      height: 48,
+      paddingHorizontal: 14,
+      borderRadius: 12,
+      backgroundColor: colors.sand,
+      borderWidth: 2,
+      borderColor: colors.sand,
+      fontFamily: fonts.body,
+      fontSize: 16,
+      color: colors.ink,
+    },
+    multiline: { height: 96, paddingTop: 12, textAlignVertical: 'top' },
+    inputError: { borderColor: colors.alert },
+  });
+}

@@ -11,11 +11,13 @@ import { StyledButton } from '../../src/components/StyledButton';
 import { TownSheet } from '../../src/components/TownSheet';
 import { useAuthStore } from '../../src/state/useAuthStore';
 import { useReportStore } from '../../src/state/useReportStore';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/theme/useColors';
 import { DEFAULT_TOWN } from '../../src/types/Town';
 import { formatReportSubtitle, formatReportTitle } from '../../src/utils/format';
 
 export default function HomeScreen() {
+  const colors = useColors();
+
   const town = useAuthStore((state) => state.user?.town ?? DEFAULT_TOWN);
   const townError = useAuthStore((state) => state.townError);
   const changeTown = useAuthStore((state) => state.changeTown);

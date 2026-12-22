@@ -6,10 +6,12 @@ import { Text } from '../../src/components/primitives/Text';
 import { ReportListItem } from '../../src/components/ReportListItem';
 import { useAuthStore } from '../../src/state/useAuthStore';
 import { useReportStore } from '../../src/state/useReportStore';
-import { colors } from '../../src/theme';
+import { useColors } from '../../src/theme/useColors';
 import { formatReportSubtitle, formatReportTitle } from '../../src/utils/format';
 
 export default function MyReportsScreen() {
+  const colors = useColors();
+
   const userId = useAuthStore((state) => state.user?.id);
   const myReports = useReportStore((state) => state.myReports);
   const error = useReportStore((state) => state.myReportsError);

@@ -11,7 +11,7 @@ import { StyledButton } from '../../../src/components/StyledButton';
 import { TownSheet } from '../../../src/components/TownSheet';
 import { useAuthStore } from '../../../src/state/useAuthStore';
 import { useReportDraftStore } from '../../../src/state/useReportDraftStore';
-import { colors } from '../../../src/theme';
+import { useColors } from '../../../src/theme/useColors';
 import { LAST_SEEN_MINUTES, type LastSeenMinutes } from '../../../src/types/Report';
 import { DEFAULT_TOWN } from '../../../src/types/Town';
 import { formatLastSeenOption } from '../../../src/utils/format';
@@ -23,6 +23,8 @@ const LAST_SEEN_OPTIONS: ChoiceOption<LastSeenMinutes>[] = LAST_SEEN_MINUTES.map
 }));
 
 export default function ReportWhereScreen() {
+  const colors = useColors();
+
   const userTown = useAuthStore((state) => state.user?.town ?? DEFAULT_TOWN);
   const draftTown = useReportDraftStore((state) => state.town);
   const locationHint = useReportDraftStore((state) => state.locationHint);

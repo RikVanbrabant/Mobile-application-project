@@ -1,6 +1,6 @@
 import { Image, StyleSheet } from 'react-native';
 import type { Report } from '../types/Report';
-import { colors } from '../theme';
+import { useColors } from '../theme/useColors';
 import { formatTime } from '../utils/format';
 import { InfoTile } from './InfoTile';
 import { PhotoPlaceholder } from './PhotoPlaceholder';
@@ -15,6 +15,8 @@ interface ReportDetailsCardProps {
 
 /** Photo, name, description, "Waar" and "Laatst gezien" of one report (screens 4 and 5). */
 export function ReportDetailsCard({ report }: ReportDetailsCardProps) {
+  const colors = useColors();
+
   return (
     <Card>
       <Stack gap="md">

@@ -1,11 +1,24 @@
 # Manual checklist: native features on the Android emulator
 
+Cypress cannot drive the camera, the gallery or Android permissions. Run this checklist on the Android emulator (Expo Go) before every build that is handed in, and again on the installed `.apk`.
 
-Cypress cannot drive the camera, the gallery or Android permissions. Run this checklist on the Android emulator before every build that is handed in:
+## Account
 
-1. Login with Marina works, and she is still logged in after restarting the app.
-2. F03 "Neem foto": the permission question appears; after "Allow" the emulator camera opens; the photo shows as preview and later in the list and on screen 5.
-3. F03 "Kies uit galerij": a photo from the gallery is shown as preview.
-4. F03 permission refused: the Dutch message about settings appears.
-5. F05 "Gevonden": the photo is gone from Supabase Storage afterwards.
-6. "Bel 112" opens the phone app with 112.
+1. Login with Marina works, and she is still logged in after closing and reopening the app.
+
+## F03 Photo
+
+2. "Neem foto": Android asks for camera permission; after "Allow" the emulator camera opens; after taking the photo, the preview is shown in step 1.
+3. "Kies uit galerij": the gallery opens; the chosen photo is shown as preview.
+4. "Foto verwijderen": the preview disappears and the two buttons are back.
+5. Permission refused (deny the camera permission, or remove it in the Android settings): the message "Geef Strandmaatje toegang tot je camera of foto's in de instellingen van je toestel." appears.
+6. Send a report with a photo: the photo is shown on the report screen, and in the list on the start screen of that town.
+7. In Supabase → Storage → `report-photos` there is a folder with the user's id, containing the photo.
+
+## F05 Found
+
+8. After "Gevonden", the photo is gone from Supabase Storage.
+
+## Other
+
+9. "Bel 112" opens the phone app with 112.

@@ -1,4 +1,5 @@
 import { ScrollView, View, StyleSheet } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../../theme';
 
 interface ScreenProps {
@@ -8,16 +9,20 @@ interface ScreenProps {
 }
 
 export function Screen({ children, padding = 'md', scrollable = true }: ScreenProps) {
+  // Keep content below the phone's status bar (clock, battery); 0 on the web
+  const insets = useSafeAreaInsets();
+  const safeTop = { paddingTop: insets.top };
+
   if (!scrollable) {
     return (
-      <View style={[styles.container, styles[padding]]}>
-        {children}
+      <View style={[styles.container, safeTop]}>
+        <View style={[styles.content, styles[padding]]}>{children}</View>
       </View>
     );
   }
 
   return (
-    <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, styles[padding]]}>
+    <ScrollView style={[styles.scroll, safeTop]} contentContainerStyle={[styles.content, styles[padding]]}>
       {children}
     </ScrollView>
   );

@@ -1,6 +1,6 @@
 # Manual checklist: native features on the Android emulator
 
-Cypress cannot drive the camera, the gallery or Android permissions. Run this checklist on the Android emulator (Expo Go) before every build that is handed in, and again on the installed `.apk`.
+Cypress cannot drive the camera, the gallery or Android permissions, and cannot be two users at once. Run this checklist on the Android emulator (Expo Go) before every build that is handed in, and again on the installed `.apk`.
 
 ## Account
 
@@ -15,10 +15,12 @@ Cypress cannot drive the camera, the gallery or Android permissions. Run this ch
 6. Send a report with a photo: the photo is shown on the report screen, and in the list on the start screen of that town.
 7. In Supabase → Storage → `report-photos` there is a folder with the user's id, containing the photo.
 
-## F05 Found
+## F05 Active report and found
 
-8. After "Gevonden", the photo is gone from Supabase Storage.
+8. Live reactions: open your report on screen 4 on the emulator (as Marina); in the browser, log in as Jef and send "Kind is bij onze redderspost" on that report. The green card appears on the emulator **without reloading**.
+9. The timer in "MELDING ACTIEF · …" counts up every second.
+10. After "Ja, gevonden", the photo is gone from Supabase Storage.
 
 ## Other
 
-9. "Bel 112" opens the phone app with 112.
+11. "Bel 112" opens the phone app with 112.

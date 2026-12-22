@@ -109,7 +109,9 @@ describe('F02 Report a missing child', () => {
   it('sends a complete report and opens it', () => {
     const name = `Testkind ${Date.now()}`;
     createReportInDePanne(name);
-    cy.contains('KIND VERMIST IN DE PANNE');
+    // The parent is the reporter, so the report opens as screen 4 "Melding actief" (F05)
+    cy.contains('MELDING ACTIEF');
+    cy.contains('Iedereen met de app in De Panne ziet je melding');
     cy.contains(`${name}, 6 jaar`);
     cy.contains('Geel badpak, blauwe pet');
     cy.contains('Redderspost 1, testpost');

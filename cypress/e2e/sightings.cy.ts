@@ -85,7 +85,8 @@ describe('F04 Reactions', () => {
   it('shows the reporter both reactions and no reaction buttons', () => {
     cy.login('rik@gmail.com');
     cy.visitApp(reportPath);
-    cy.contains(/^Reacties$/);
+    // Rik is the reporter, so he sees screen 4 with "Reacties van anderen" (F05)
+    cy.contains('Reacties van anderen');
     cy.get('[data-testid="sighting-at-post"]').should('contain', `${childName} is veilig bij Redderspost 9, testpost`);
     cy.get('[data-testid="sighting-seen"]').should('contain', 'Bij de ijskar aan de dijk');
     cy.get('[data-testid="sighting-seen-button"]').should('not.exist');

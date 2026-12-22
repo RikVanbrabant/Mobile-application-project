@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { createSighting, getSightings } from '../services/sightingService';
+import { createSighting, getSightings, subscribeToSightings } from '../services/sightingService';
 import type { NewSighting, Sighting } from '../types/Sighting';
 
 interface SightingState {
@@ -11,9 +11,11 @@ interface SightingState {
   /** Returns true when the reaction was saved, so the screen can close the form. */
   sendSighting: (input: NewSighting) => Promise<boolean>;
   clearSendError: () => void;
+  /** Reloads the reactions whenever a new one arrives; returns the function that stops listening. */
+  subscribe: (reportId: string) => () => void;
 }
 
-export const useSightingStore = create<SightingState>((set) => ({
+export const useSightingStore = create<SightingState>((set, get) => ({
   sightings: [],
   loadError: undefined,
   isSending: false,
@@ -44,4 +46,6 @@ export const useSightingStore = create<SightingState>((set) => ({
   },
 
   clearSendError: () => set({ sendError: undefined }),
+
+  subscribe: (reportId) => subscribeToSightings(reportId, () => void get().loadSightings(reportId)),
 }));

@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { ActiveReportView } from '../../../src/components/ActiveReportView';
+import { ConfirmCard } from '../../../src/components/ConfirmCard';
 import { Row } from '../../../src/components/primitives/Row';
 import { Screen } from '../../../src/components/primitives/Screen';
 import { Stack } from '../../../src/components/primitives/Stack';
 import { Text } from '../../../src/components/primitives/Text';
+import { ReportActions } from '../../../src/components/ReportActions';
 import { ReportDetailsCard } from '../../../src/components/ReportDetailsCard';
 import { SightingActions } from '../../../src/components/SightingActions';
 import { SightingList } from '../../../src/components/SightingList';
@@ -16,6 +19,8 @@ import { colors } from '../../../src/theme';
 import type { SightingKind } from '../../../src/types/Sighting';
 import { formatSeenQuestion } from '../../../src/utils/format';
 
+type Confirm = 'found' | 'delete';
+
 export default function ReportScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useAuthStore((state) => state.user);
@@ -23,6 +28,11 @@ export default function ReportScreen() {
   const loadedReportId = useReportStore((state) => state.loadedReportId);
   const error = useReportStore((state) => state.reportError);
   const loadReport = useReportStore((state) => state.loadReport);
+  const isClosing = useReportStore((state) => state.isClosing);
+  const actionError = useReportStore((state) => state.actionError);
+  const clearActionError = useReportStore((state) => state.clearActionError);
+  const closeReport = useReportStore((state) => state.closeReport);
+  const deleteReport = useReportStore((state) => state.deleteReport);
   const sightings = useSightingStore((state) => state.sightings);
   const loadError = useSightingStore((state) => state.loadError);
   const isSending = useSightingStore((state) => state.isSending);
@@ -30,16 +40,18 @@ export default function ReportScreen() {
   const loadSightings = useSightingStore((state) => state.loadSightings);
   const sendSighting = useSightingStore((state) => state.sendSighting);
   const clearSendError = useSightingStore((state) => state.clearSendError);
+  const subscribe = useSightingStore((state) => state.subscribe);
 
   const [openForm, setOpenForm] = useState<SightingKind | undefined>(undefined);
   const [thanks, setThanks] = useState<string | undefined>(undefined);
+  const [confirm, setConfirm] = useState<Confirm | undefined>(undefined);
 
   // Who you are for this report decides what you see (the database enforces the same rules)
   const isReporter = report?.reporterId !== undefined && report.reporterId === user?.id;
   const isRescuer = user?.role === 'redder' || user?.role === 'admin';
-  const canSeeReactions =
-    report !== undefined &&
-    (isReporter || user?.role === 'admin' || (user?.role === 'redder' && user.town === report.town));
+  const isRescuerOfTown =
+    user?.role === 'admin' || (user?.role === 'redder' && report !== undefined && user.town === report.town);
+  const canSeeReactions = report !== undefined && (isReporter || isRescuerOfTown);
   const reportId = report?.id === id ? report.id : undefined;
 
   useEffect(() => {
@@ -49,6 +61,12 @@ export default function ReportScreen() {
   useEffect(() => {
     if (reportId !== undefined && canSeeReactions) void loadSightings(reportId);
   }, [reportId, canSeeReactions, loadSightings]);
+
+  // New reactions appear live; the returned function stops listening when the screen closes
+  useEffect(() => {
+    if (reportId === undefined || !canSeeReactions) return undefined;
+    return subscribe(reportId);
+  }, [reportId, canSeeReactions, subscribe]);
 
   const openSightingForm = (kind: SightingKind) => {
     clearSendError();
@@ -78,6 +96,22 @@ export default function ReportScreen() {
     if (canSeeReactions) void loadSightings(reportId);
   };
 
+  const askConfirm = (kind: Confirm) => {
+    clearActionError();
+    setConfirm(kind);
+  };
+
+  const cancelConfirm = () => {
+    clearActionError();
+    setConfirm(undefined);
+  };
+
+  const confirmAction = async () => {
+    if (report === undefined || confirm === undefined) return;
+    const isDone = confirm === 'found' ? await closeReport(report) : await deleteReport(report);
+    if (isDone) router.replace('/');
+  };
+
   const closeButton = (
     <StyledButton
       label="Sluiten"
@@ -103,6 +137,41 @@ export default function ReportScreen() {
     );
   }
 
+  // Filter on the report, so reactions of a report opened before never show here
+  const reportSightings = sightings.filter((sighting) => sighting.reportId === report.id);
+
+  const confirmation =
+    confirm === undefined ? undefined : (
+      <ConfirmCard
+        message={
+          confirm === 'found'
+            ? `Is ${report.childName} gevonden? De melding en de foto worden verwijderd.`
+            : 'Melding verwijderen? Dit kan niet ongedaan gemaakt worden.'
+        }
+        confirmLabel={confirm === 'found' ? 'Ja, gevonden' : 'Ja, verwijderen'}
+        onConfirm={() => void confirmAction()}
+        onCancel={cancelConfirm}
+        isLoading={isClosing}
+        error={actionError}
+      />
+    );
+
+  // Screen 4: the reporter follows their own report
+  if (isReporter) {
+    return (
+      <ActiveReportView
+        report={report}
+        sightings={reportSightings}
+        sightingsError={loadError}
+        confirmation={confirmation}
+        onFound={() => askConfirm('found')}
+        onCall={() => void Linking.openURL('tel:112')}
+        onClose={() => router.navigate('/')}
+      />
+    );
+  }
+
+  // Screen 5: everyone else
   return (
     <Screen padding="lg">
       <Stack flex={1} justify="space-between" gap="lg">
@@ -122,27 +191,30 @@ export default function ReportScreen() {
             (loadError !== undefined ? (
               <Text color={colors.alert}>{loadError}</Text>
             ) : (
-              // Filter on the report, so reactions of a report opened before never show here
-              <SightingList
-                childName={report.childName}
-                sightings={sightings.filter((sighting) => sighting.reportId === report.id)}
-              />
+              <SightingList childName={report.childName} sightings={reportSightings} />
             ))}
         </Stack>
 
         <Stack gap="sm">
-          {/* The reporter does not react on their own report (F05 gives them screen 4) */}
-          {!isReporter && (
-            <SightingActions
-              isRescuer={isRescuer}
-              openForm={openForm}
-              thanks={thanks}
-              isSending={isSending}
-              sendError={sendError}
-              onOpenForm={openSightingForm}
-              onSubmit={(kind, text) => void submitSighting(kind, text)}
-              onCancel={closeSightingForm}
-            />
+          {confirmation ?? (
+            <>
+              <SightingActions
+                isRescuer={isRescuer}
+                openForm={openForm}
+                thanks={thanks}
+                isSending={isSending}
+                sendError={sendError}
+                onOpenForm={openSightingForm}
+                onSubmit={(kind, text) => void submitSighting(kind, text)}
+                onCancel={closeSightingForm}
+              />
+              <ReportActions
+                canClose={isRescuerOfTown}
+                canDelete={user?.role === 'admin'}
+                onFound={() => askConfirm('found')}
+                onDelete={() => askConfirm('delete')}
+              />
+            </>
           )}
           {closeButton}
           <Text size="sm" color={colors.muted} align="center">

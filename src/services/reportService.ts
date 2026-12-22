@@ -1,7 +1,7 @@
 import type { Database } from '../types/database';
 import { isGender, isReportStatus, type NewReport, type Report } from '../types/Report';
 import { isTown, type Town } from '../types/Town';
-import { getPhotoUrls } from './photoService';
+import { deleteReportPhoto, getPhotoUrls } from './photoService';
 import { supabase } from './supabaseClient';
 
 type ReportRow = Database['public']['Tables']['reports']['Row'];
@@ -58,9 +58,17 @@ export async function getActiveReports(town: Town): Promise<Report[]> {
   return withPhotoUrls(data.map(toReport));
 }
 
-/** One active report, or undefined when it does not exist or is no longer active (RLS hides it). */
+/**
+ * One active report, or undefined when it does not exist or is no longer active.
+ * Filters on status itself: whoever closed a report may still be allowed to read it (RLS), but it is not active.
+ */
 export async function getReportById(id: string): Promise<Report | undefined> {
-  const { data, error } = await supabase.from('reports').select('*').eq('id', id).maybeSingle();
+  const { data, error } = await supabase
+    .from('reports')
+    .select('*')
+    .eq('id', id)
+    .eq('status', 'active')
+    .maybeSingle();
 
   if (error !== null) throw error;
   if (data === null) return undefined;
@@ -93,4 +101,53 @@ export async function createReport(input: NewReport): Promise<Report> {
   if (error !== null) throw error;
   const [report] = await withPhotoUrls([toReport(data)]);
   return report;
+}
+
+/** The user's own active reports, newest first ("Mijn meldingen"). */
+export async function getMyActiveReports(userId: string): Promise<Report[]> {
+  const { data, error } = await supabase
+    .from('reports')
+    .select('*')
+    .eq('reporter_id', userId)
+    .eq('status', 'active')
+    .order('created_at', { ascending: false });
+
+  if (error !== null) throw error;
+  return withPhotoUrls(data.map(toReport));
+}
+
+/** Deletes the photo of a report; a failure is logged but does not stop closing or deleting the report. */
+async function removePhotoOf(report: Report): Promise<void> {
+  if (report.photoPath === undefined) return;
+  try {
+    await deleteReportPhoto(report.photoPath);
+  } catch (error: unknown) {
+    console.error('Foto verwijderen mislukt:', error);
+  }
+}
+
+/**
+ * Closes a report ("Gevonden"): deletes its photo and sets the status to found.
+ * The RLS policy "Melding afsluiten" decides who may do this (reporter, redder of the town, admin).
+ * No .select() afterwards: a found report is no longer readable, so it would return nothing.
+ * RLS does not give an error when it refuses a row, it changes 0 rows: the count shows that.
+ */
+export async function closeReport(report: Report): Promise<void> {
+  await removePhotoOf(report);
+  const { error, count } = await supabase
+    .from('reports')
+    .update({ status: 'found', photo_path: null }, { count: 'exact' })
+    .eq('id', report.id);
+
+  if (error !== null) throw error;
+  if (count === 0) throw new Error(`Report ${report.id} was not closed (not allowed or already closed)`);
+}
+
+/** Deletes a report (abuse) with its photo; its reactions are deleted by the database (cascade). Admin only (RLS). */
+export async function deleteReport(report: Report): Promise<void> {
+  await removePhotoOf(report);
+  const { error, count } = await supabase.from('reports').delete({ count: 'exact' }).eq('id', report.id);
+
+  if (error !== null) throw error;
+  if (count === 0) throw new Error(`Report ${report.id} was not deleted (not allowed or already gone)`);
 }

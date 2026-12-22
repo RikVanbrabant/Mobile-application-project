@@ -29,8 +29,13 @@ Never use React Native's `Text` or `TextInput` directly in screens or app compon
 - `InfoTile`: sand tile with label and bold value ("Waar", "Laatst gezien").
 - `BottomNav`: tabs, respects safe-area insets.
 - `SightingForm`: inline form in a card with one field, "Versturen" and "Annuleren" (reactions on screen 5).
-- `SightingList`: "Reacties": green cards for "veilig bij de post" first, then the "gezien" reactions; "Nog geen reacties." when empty (screens 4 and 5).
+- `SightingList`: "Reacties" (optional `title`, e.g. "Reacties van anderen" on screen 4): green cards for "veilig bij de post" first, then the "gezien" reactions; "Nog geen reacties." when empty (screens 4 and 5).
 - `SightingActions`: the reaction buttons of screen 5 ("Ik heb dit kind gezien", for redder/admin also "Kind is bij onze redderspost"), or the one open `SightingForm`, and the thank-you text after sending.
+- `ConfirmCard`: confirmation shown on the screen instead of Alert, e.g. "Gevonden" and "Melding verwijderen".
+- `ActiveReportHeader`: orange-red header of screen 4 with the running timer.
+- `TipBlock`: light blue tip.
+- `ActiveReportView`: screen 4 "Melding actief" (header, report card, "Reacties van anderen", tip, "{naam} is gevonden", "Bel 112", "Sluiten"); receives everything via props.
+- `ReportActions`: "Kind gevonden" (redder of the town, admin) and "Melding verwijderen" (admin) on screen 5.
 - `auth/AuthLayout`, `auth/LoginForm`, `auth/SignupForm`.
 
 ## New components

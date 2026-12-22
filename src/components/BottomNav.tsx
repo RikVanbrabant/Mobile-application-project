@@ -15,7 +15,7 @@ interface Tab {
 
 const TABS: Tab[] = [
   { label: 'Start', icon: 'home-outline', href: '/' },
-  { label: 'Meldingen', icon: 'notifications-outline', href: '/melding' },
+  { label: 'Meldingen', icon: 'notifications-outline', href: '/mijn-meldingen' },
 ];
 
 export function BottomNav() {

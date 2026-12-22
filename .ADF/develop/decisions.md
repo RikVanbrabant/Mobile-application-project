@@ -13,3 +13,4 @@ Short records of decisions that shape the code. Do not go against them without a
 | 7 | **Own bottom sheet** on React Native `Modal` (`TownSheet`) | No extra libraries (Reanimated, Gesture Handler); works on web and Android |
 | 8 | **No loading spinner**; screens show an empty sand background for the split second they load | Rik's choice for a calm UI |
 | 9 | Static web output (`web.output: "static"`); Cypress waits for hydration with `cy.visitApp` | Needed for the PWA on Vercel; tests must not click before React takes over |
+| 10 | No `Alert.alert`; confirmations are a `ConfirmCard` on the screen | `Alert.alert` does nothing on the web (PWA and Cypress) |

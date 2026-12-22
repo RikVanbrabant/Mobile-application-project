@@ -9,17 +9,19 @@ import { Text } from './primitives/Text';
 interface SightingListProps {
   childName: string;
   sightings: Sighting[];
+  /** "Reacties" on screen 5, "Reacties van anderen" on screen 4. */
+  title?: string;
 }
 
 /** "Reacties": green cards for "veilig bij de post" first, then the "gezien" reactions (screens 4 and 5). */
-export function SightingList({ childName, sightings }: SightingListProps) {
+export function SightingList({ childName, sightings, title = 'Reacties' }: SightingListProps) {
   // The service sorts newest first, so filtering keeps that order within each group
   const atPost = sightings.filter((sighting) => sighting.kind === 'at_post');
   const seen = sightings.filter((sighting) => sighting.kind === 'seen');
 
   return (
     <Stack gap="sm">
-      <Text size="lg" weight="bold">Reacties</Text>
+      <Text size="lg" weight="bold">{title}</Text>
       {sightings.length === 0 && <Text color={colors.muted}>Nog geen reacties.</Text>}
 
       {atPost.map((sighting) => (

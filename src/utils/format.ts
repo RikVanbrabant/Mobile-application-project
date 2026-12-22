@@ -7,6 +7,15 @@ export function formatTime(date: Date): string {
   return `${hours}:${minutes}`;
 }
 
+/** Time since a report was made: "02:14" below one hour, "1:02:14" from one hour on. */
+export function formatElapsed(totalSeconds: number): string {
+  const safeSeconds = Math.max(0, Math.floor(totalSeconds));
+  const hours = Math.floor(safeSeconds / 3600);
+  const minutes = String(Math.floor((safeSeconds % 3600) / 60)).padStart(2, '0');
+  const seconds = String(safeSeconds % 60).padStart(2, '0');
+  return hours > 0 ? `${hours}:${minutes}:${seconds}` : `${minutes}:${seconds}`;
+}
+
 /** "Meisje", "Jongen" or "Kind" when the gender is unknown. */
 export function formatGenderLabel(gender: Gender | undefined): string {
   if (gender === 'meisje') return 'Meisje';

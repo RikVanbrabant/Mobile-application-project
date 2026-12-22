@@ -48,3 +48,28 @@ export async function createSighting(input: NewSighting): Promise<void> {
 
   if (error !== null) throw error;
 }
+
+// Every subscription gets its own channel name: a channel that is still leaving keeps its
+// name for a moment, and reusing that name would return the old channel instead of a new one.
+let channelCount = 0;
+
+/**
+ * Calls onInsert for every new reaction on this report, live (Supabase Realtime).
+ * RLS still decides which events this user receives: only reactions they may read.
+ * Returns the function that stops listening.
+ */
+export function subscribeToSightings(reportId: string, onInsert: () => void): () => void {
+  channelCount += 1;
+  const channel = supabase
+    .channel(`sightings-${reportId}-${channelCount}`)
+    .on(
+      'postgres_changes',
+      { event: 'INSERT', schema: 'public', table: 'sightings', filter: `report_id=eq.${reportId}` },
+      () => onInsert(),
+    )
+    .subscribe();
+
+  return () => {
+    void supabase.removeChannel(channel);
+  };
+}

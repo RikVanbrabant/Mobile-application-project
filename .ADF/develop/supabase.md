@@ -12,4 +12,7 @@
 
 - **Naming:** the column `municipality` (in `profiles` and `reports`) is called `town` / `Town` in the app. Services translate it, just like `child_name` → `childName`. The column is not renamed.
 - Table `sightings`: reactions on a report. `author_name` is filled by the trigger `before_sighting_insert` from the author's profile, because users cannot read other profiles. RLS: insert only on active reports and `at_post` only for redder/admin; read own, own report, redder of the same town, admin.
+- Reports: only `status` and `photo_path` are updatable (column grants). Policy "Melding afsluiten": reporter, redder of the same town or admin, new status must be `found`. Policy "Melding verwijderen": admin only. Closing and deleting first delete the photo from storage.
+- Realtime: `sightings` is in the `supabase_realtime` publication; `sightingService.subscribeToSightings` listens for inserts of one report and returns an unsubscribe function that the screen calls when it unmounts.
+- Reports have two SELECT policies: everyone reads active reports; the reporter, a redder of the same town and an admin also read found reports. The second one is needed because Postgres checks SELECT policies on the row after an UPDATE (closing). Queries for lists and screens always filter on `status = 'active'` themselves.
 - The free Supabase project pauses after a week without use: resume it in the dashboard before testing or a demo.

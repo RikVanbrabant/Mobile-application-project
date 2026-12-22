@@ -15,13 +15,15 @@ const OPTIONS: ImagePicker.ImagePickerOptions = {
   allowsEditing: false,
 };
 
-/** Asks permission, then opens the camera or the gallery. The only place that uses expo-image-picker. */
+/** Opens the camera or the gallery. The only place that uses expo-image-picker. */
 export async function pickPhoto(source: PhotoSource): Promise<PickPhotoResult> {
-  const permission =
-    source === 'camera'
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) return { status: 'denied' };
+  // Only the camera needs a permission. The gallery opens Android's own photo picker, where the user
+  // chooses which photo the app gets, so no permission is needed (and the old storage permission
+  // no longer exists on Android 13+, so asking for it would always be refused).
+  if (source === 'camera') {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) return { status: 'denied' };
+  }
 
   const result =
     source === 'camera'

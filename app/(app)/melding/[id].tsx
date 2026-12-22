@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ActiveReportView } from '../../../src/components/ActiveReportView';
 import { ConfirmCard } from '../../../src/components/ConfirmCard';
 import { Row } from '../../../src/components/primitives/Row';
@@ -58,9 +58,11 @@ export default function ReportScreen() {
   const canSeeReactions = report !== undefined && (isReporter || isRescuerOfTown);
   const reportId = report?.id === id ? report.id : undefined;
 
-  useEffect(() => {
-    if (typeof id === 'string') void loadReport(id);
-  }, [id, loadReport]);
+  useFocusEffect(
+    useCallback(() => {
+      if (typeof id === 'string') void loadReport(id);
+    }, [id, loadReport]),
+  );
 
   useEffect(() => {
     if (reportId !== undefined && canSeeReactions) void loadSightings(reportId);

@@ -35,12 +35,33 @@
         "expo-image-picker",
         {
           "photosPermission": "Strandmaatje gebruikt je foto's om een foto van je kind aan een melding toe te voegen.",
-          "cameraPermission": "Strandmaatje gebruikt je camera om een foto van je kind te nemen voor een melding."
+          "cameraPermission": "Strandmaatje gebruikt je camera om een foto van je kind te nemen voor een melding.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "node_modules/@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.ttf",
+            "node_modules/@expo-google-fonts/dm-sans/500Medium/DMSans_500Medium.ttf",
+            "node_modules/@expo-google-fonts/dm-sans/700Bold/DMSans_700Bold.ttf",
+            "node_modules/@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf"
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "9dc89bb8-33d3-43af-9d10-4ebda2145cf8"
+      }
+    },
+    "owner": "ronkelkonkel"
   }
 }

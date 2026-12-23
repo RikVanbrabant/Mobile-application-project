@@ -58,6 +58,15 @@ export default function ReportScreen() {
   const canSeeReactions = report !== undefined && (isReporter || isRescuerOfTown);
   const reportId = report?.id === id ? report.id : undefined;
 
+  // The tab navigator keeps this screen alive and reuses it for every report: start clean for a new one
+  useEffect(() => {
+    setOpenForm(undefined);
+    setThanks(undefined);
+    setConfirm(undefined);
+  }, [id]);
+
+  // Load the report every time this screen comes into view, not only the first time: the screen stays alive
+  // in the background while the store may hold another report; without reloading it would stay empty.
   useFocusEffect(
     useCallback(() => {
       if (typeof id === 'string') void loadReport(id);

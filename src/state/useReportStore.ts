@@ -107,7 +107,8 @@ export const useReportStore = create<ReportState>((set) => ({
     set({ isClosing: true, actionError: undefined });
     try {
       await closeReportService(report);
-      set((state) => ({ isClosing: false, ...withoutReport(state, report.id) }));
+      // Also forget it as the open report: the tab navigator keeps the report screen alive in the background
+      set((state) => ({ isClosing: false, selectedReport: undefined, ...withoutReport(state, report.id) }));
       return true;
     } catch (error: unknown) {
       console.error('Afsluiten mislukt:', error);
@@ -120,7 +121,8 @@ export const useReportStore = create<ReportState>((set) => ({
     set({ isClosing: true, actionError: undefined });
     try {
       await deleteReportService(report);
-      set((state) => ({ isClosing: false, ...withoutReport(state, report.id) }));
+      // Also forget it as the open report: the tab navigator keeps the report screen alive in the background
+      set((state) => ({ isClosing: false, selectedReport: undefined, ...withoutReport(state, report.id) }));
       return true;
     } catch (error: unknown) {
       console.error('Verwijderen mislukt:', error);

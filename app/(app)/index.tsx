@@ -85,7 +85,7 @@ export default function HomeScreen() {
             subtitle="Duurt minder dan een minuut"
             variant="alert"
             size="xl"
-            onPress={() => router.navigate('../melden')}
+            onPress={() => router.navigate('/melden')}
             testID="report-start-button"
           />
           <Pressable

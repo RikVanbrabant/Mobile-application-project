@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Redirect, Stack } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { BottomNav } from '../../src/components/BottomNav';
 import { useAuthStore } from '../../src/state/useAuthStore';
@@ -17,11 +17,23 @@ export default function AppLayout() {
 
   if (!isAuthenticated) return <Redirect href="/login" />;
 
+  // A tab navigator, because the app has a tab bar: switching tabs only shows or hides screens,
+  // instead of stacking new screens on top of each other (which could leave a blank screen on Android).
+  // detachInactiveScreens={false}: hidden screens stay ordinary views, no native screen detaching.
   return (
-    <View style={styles.container}>
-      <Stack screenOptions={{ headerShown: false }} />
-      <BottomNav />
-    </View>
+    <Tabs
+      tabBar={() => <BottomNav />}
+      backBehavior="history"
+      detachInactiveScreens={false}
+      screenOptions={{ headerShown: false, sceneStyle: styles.container }}
+    >
+      <Tabs.Screen name="index" />
+      <Tabs.Screen name="mijn-meldingen" />
+      <Tabs.Screen name="instellingen" />
+      <Tabs.Screen name="melding/[id]" />
+      <Tabs.Screen name="melden/index" />
+      <Tabs.Screen name="melden/waar" />
+    </Tabs>
   );
 }
 

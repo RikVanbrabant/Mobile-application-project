@@ -4,7 +4,6 @@
 
 Een ouder meldt een vermist kind, en iedereen in dezelfde kustgemeente ziet de melding en kan laten weten dat hij het kind gezien heeft. Redders kunnen melden dat het kind veilig op hun post is. Project voor Mobile Applications (UCLL), gebouwd op de UCLL-boilerplate (Expo SDK 52, React Native, Expo Router, Zustand) met Supabase als backend.
 
-- **Android-app (.apk):** [download bij de releases](https://github.com/RikVanbrabant/Mobile-application-project/releases/latest)
 - **Live PWA:** https://strandmaatje.vercel.app/
 - **Versie:** 2.0.0 (opdracht 2: native Android-app)
 - **Student:** Rik Vanbrabant
@@ -19,7 +18,7 @@ Een ouder meldt een vermist kind, en iedereen in dezelfde kustgemeente ziet de m
 | Redder | `jef@gmail.com` | `wachtwoord123` | Ook: "Kind is bij onze redderspost", reacties lezen en meldingen afsluiten in de eigen gemeente |
 | Admin | `rik@gmail.com` | `wachtwoord123` | Ook: alle reacties lezen, elke melding afsluiten of verwijderen (misbruik) |
 
-Alle testaccounts staan in **Koksijde**. Daar staat de voorbeeldmelding van Lotte (6 jaar). Een nieuw account via **Account maken** is altijd een bezoeker. Alleen een beheerder kan iemand redder of admin maken, en niemand kan zijn eigen rol wijzigen.
+Alle testaccounts staan in **Koksijde**. Daar staat de voorbeeldmelding van Thomas (3 jaar). Een nieuw account via **Account maken** is altijd een bezoeker. Alleen een beheerder kan iemand redder of admin maken, en niemand kan zijn eigen rol wijzigen.
 
 ---
 
@@ -98,17 +97,6 @@ De Cypress-tests zelf staan in `cypress/e2e/` (51 tests, één spec per feature)
 
 ---
 
-## De Android-app installeren
-
-1. Download `Strandmaatje-2.0.0.apk` bij de [releases](https://github.com/RikVanbrabant/Mobile-application-project/releases/latest).
-2. **Op een Android-gsm:** open het bestand en sta "installeren uit onbekende bronnen" toe als Android dat vraagt.
-   **Op de Android-emulator:** sleep het .apk-bestand op het scherm van de emulator.
-3. Open **Strandmaatje** en log in met een testaccount.
-
-Er is geen iOS-versie. Op een iPhone kan je de PWA gebruiken: https://strandmaatje.vercel.app/
-
----
-
 ## Lokaal starten
 
 ```bash
@@ -128,25 +116,6 @@ Dit is de *publishable* key: die mag in de app staan, want wat elke gebruiker ma
 
 - **Web:** `npx expo start --web`
 - **Android-emulator:** start een emulator in Android Studio, dan `npx expo start` en druk op `a` (Expo Go voor SDK 52 wordt vanzelf geïnstalleerd).
-
-## Testen
-
-1. Start de app op het web (`npx expo start --web`) en wacht tot ze geladen is.
-2. In een tweede terminal: `npm run cypress:run` (alle tests) of `npm run cypress:open` (interactief).
-3. De native features test je met de checklist in [`.ADF/tests/manual-android.md`](.ADF/tests/manual-android.md).
-
-## Build en deploy
-
-- **Android (.apk):** met EAS, `eas build -p android --profile preview`. De Supabase-variabelen staan in de EAS-omgeving `preview`.
-- **PWA:** Vercel bouwt automatisch bij elke push naar `main` (`npx expo export -p web`, map `dist/`).
-
-## Backend (Supabase)
-
-- **Tabellen:** `profiles` (naam, kustgemeente, rol), `reports` (meldingen), `sightings` (reacties "gezien" en "bij onze post").
-- **Storage:** privé-bucket `report-photos` voor de foto's.
-- **Realtime** voor nieuwe reacties.
-- Alle rechten per rol staan in **Row Level Security**-policies.
-- Het gratis project pauzeert na een week zonder gebruik: werkt inloggen niet, dan moet het project in het Supabase-dashboard hervat worden ("Resume").
 
 ---
 
